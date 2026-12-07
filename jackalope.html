@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="J.A.C.K.A.L.O.P.E. case study — a local, zero-dependency Windows workbench for running and comparing AI coding agents side by side.">
+  <title>J.A.C.K.A.L.O.P.E. | Case Study — Aaron Spoonts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">← Aaron Spoonts</a>
+      <nav aria-label="Case study navigation">
+        <a href="#decisions">Decisions</a>
+        <a href="#views">Compare &amp; Guards</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#testing">Testing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="case-hero">
+      <div class="container">
+        <p class="eyebrow">Case Study · Thoughtformer Studio Commons</p>
+        <h1>J.A.C.K.A.L.O.P.E.</h1>
+        <p class="hero-copy">
+          <strong>Joint Agent Command Kit Auditing Locally Orchestrated Parallel Executions</strong> —
+          a local, Windows-first desktop workbench and headless CLI for developers who run multiple
+          AI coding agents daily and want terminals, docked chats, files, diffs, parallel worktree
+          comparisons, and merge guards in one zero-dependency tool.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/releases" target="_blank" rel="noopener noreferrer">Download</a>
+          <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Guide</a>
+        </div>
+
+        <figure class="case-figure">
+          <img src="assets/jackalope/workbench-preview.png" alt="J.A.C.K.A.L.O.P.E. tiling workbench showing terminals, files, editor, changes, and diff log editor in one borderless desktop window">
+          <figcaption>Unified borderless desktop workbench: terminals, docked chat, scoped files, editor, changes, and inline diff log in one savable pane tree.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="decisions" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">Architecture &amp; security</p>
+        <h2>Three engineering decisions that anchor the trust model.</h2>
+        <div class="case-grid-3">
+          <article class="skill-group">
+            <h3>Strict path confinement</h3>
+            <p>
+              <code>scoped()</code> resolves every file, diff, and search request segment-by-segment,
+              rejecting symlinks, junctions, hardlinks, NTFS alternate data streams, and a single
+              unified private-path denylist (<code>.git</code>, <code>.jackalope</code>, <code>.env*</code>, keys).
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Repo-root-trusted verify &amp; guards</h3>
+            <p>
+              Project rules in <code>jackalope.toml</code> are always loaded from the trusted repository
+              root—never from an agent's isolated worktree—so contenders cannot rewrite their own
+              <code>verify_command</code>, bypass additive protected paths, or slip secrets into new files.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Zero-token-in-HTML session auth</h3>
+            <p>
+              The server binds strictly to <code>127.0.0.1</code> and never embeds API tokens in served
+              HTML. Desktop mode injects an <code>HttpOnly; SameSite=Strict</code> cookie via
+              <code>CoreWebView2.CookieManager</code>; browser mode uses a single-use <code>/auth?n=</code> link,
+              and child processes never inherit the token.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="views" class="section">
+      <div class="container">
+        <p class="section-kicker">Workflow</p>
+        <h2>Compare in isolated worktrees, block unsafe merges before commit.</h2>
+        <div class="case-grid-2">
+          <figure class="case-figure">
+            <img src="assets/jackalope/compare-preview.png" alt="Parallel Compare view showing two contenders side by side with diff and verify pass/fail badges">
+            <figcaption>Parallel Compare runs 2–4 agents in isolated Git worktrees, executes <code>verify_command</code> in each, and lets you keep only the verified winner.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="assets/jackalope/guard-preview.png" alt="Merge guard blocking a contender that touched a protected workflow path and included a potential secret">
+            <figcaption>Merge and commit guards enforce glob-aware <code>protected_paths</code>, <code>owned_paths</code>, secret scanning (including newly created files), and verify-before-merge.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">System overview</p>
+        <h2>Loopback server, zero-build frontend, native WebView2 shell.</h2>
+        <div class="diagram-frame" role="img" aria-label="Architecture diagram: Jackalope.Desktop.exe communicates over loopback HTTP with HttpOnly cookie auth to src/server.mjs, which coordinates src/workbench.mjs, src/control.mjs, and public ESM workbench modules, while docking managed browser chat profiles via Win32 SetParent.">
+          <svg viewBox="0 0 920 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#72e0c2"/>
+              </marker>
+            </defs>
+            <!-- Host -->
+            <rect x="16" y="74" width="215" height="96" rx="12" fill="#151e28" stroke="#72e0c2" stroke-width="1.5"/>
+            <text x="123" y="106" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">Jackalope.Desktop.exe</text>
+            <text x="123" y="128" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">C# WinForms + WebView2</text>
+            <text x="123" y="148" text-anchor="middle" fill="#72e0c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">Self-launching · Borderless chrome</text>
+
+            <!-- Server -->
+            <rect x="315" y="74" width="215" height="96" rx="12" fill="#151e28" stroke="#26313d" stroke-width="1.5"/>
+            <text x="422" y="106" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">src/server.mjs</text>
+            <text x="422" y="128" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">127.0.0.1 · Host/Origin/CSP</text>
+            <text x="422" y="148" text-anchor="middle" fill="#72e0c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">HttpOnly Cookie + Token Auth</text>
+
+            <!-- Right column -->
+            <rect x="615" y="16" width="285" height="64" rx="10" fill="#151e28" stroke="#26313d" stroke-width="1.5"/>
+            <text x="757" y="42" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700">src/workbench.mjs + src/git-workspace.mjs</text>
+            <text x="757" y="62" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">Scoped Files, Diffs, ConPTY/POSIX, Atomic JSON</text>
+
+            <rect x="615" y="96" width="285" height="64" rx="10" fill="#151e28" stroke="#26313d" stroke-width="1.5"/>
+            <text x="757" y="122" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700">src/control.mjs + race / verify / guards</text>
+            <text x="757" y="142" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">Worktree Compare, jackalope.toml, SQLite WAL</text>
+
+            <rect x="615" y="176" width="285" height="64" rx="10" fill="#151e28" stroke="#26313d" stroke-width="1.5"/>
+            <text x="757" y="202" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700">public/*.mjs + bin/jackalope.mjs</text>
+            <text x="757" y="222" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">13 @ts-check UI Modules + Headless CLI</text>
+
+            <!-- Connectors -->
+            <line x1="231" y1="122" x2="311" y2="122" stroke="#72e0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <text x="271" y="112" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="10">Loopback</text>
+
+            <path d="M 530 104 L 572 104 L 572 48 L 611 48" stroke="#72e0c2" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="530" y1="122" x2="611" y2="122" stroke="#72e0c2" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <path d="M 530 140 L 572 140 L 572 208 L 611 208" stroke="#72e0c2" stroke-width="1.5" marker-end="url(#arrow)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="testing" class="section">
+      <div class="container split">
+        <div>
+          <p class="section-kicker">Verification &amp; process</p>
+          <h2>How it was tested.</h2>
+        </div>
+        <div class="body-copy">
+          <p>
+            Before publishing, J.A.C.K.A.L.O.P.E. went through four independent red-team review
+            rounds against exported <code>git archive</code> snapshots. Those reviews caught real
+            defects—including a preview-worker token scrape, untracked files bypassing commit secret
+            scanning, glob matching edge cases, and a verify-timeout grandchild hang—and every
+            finding was closed with a regression test encoding the exact reproduction.
+          </p>
+          <p>
+            Built with AI coding agents under my own architectural direction, manual review, and an
+            85-test automated suite running on both <code>windows-latest</code> (including desktop
+            host compilation and headless Edge UI proof) and <code>ubuntu-latest</code> CI.
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="meta-strip">
+          <div class="skill-group">
+            <span>Runtime</span>
+            <p>Node.js 24+ (ESM), zero runtime npm dependencies</p>
+          </div>
+          <div class="skill-group">
+            <span>Desktop host</span>
+            <p>C# WinForms + Edge WebView2 (Windows 10/11 x64)</p>
+          </div>
+          <div class="skill-group">
+            <span>Storage</span>
+            <p>Built-in SQLite WAL + atomic fsync JSON with .bak recovery</p>
+          </div>
+          <div class="skill-group">
+            <span>License</span>
+            <p>MIT — Thoughtformer Studio Commons</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt contact-section">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker">Explore</p>
+          <h2>Source, release bundle, and full reference.</h2>
+          <p>
+            Questions, bug reports, and feedback are always welcome at
+            <a class="text-link" href="mailto:thoughtformerstudio@proton.me">thoughtformerstudio@proton.me</a>.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub repository <span>↗</span></a>
+          <a href="https://github.com/Thoughtformer/jackalope/releases" target="_blank" rel="noopener noreferrer">Windows desktop release <span>↗</span></a>
+          <a href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">User &amp; agent Guide <span>↗</span></a>
+          <a href="index.html">Back to portfolio <span>←</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© 2026 Aaron Spoonts · Thoughtformer Studio Commons</span>
+      <span>Built on GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
