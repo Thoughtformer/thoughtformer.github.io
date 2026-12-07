@@ -331,6 +331,12 @@ nav a:hover,
   margin-bottom: 1.1rem;
 }
 
+.case-page .section:not(.contact-section) > .container:not(.split) > h2 {
+  font-size: clamp(1.35rem, 2.25vw, 1.9rem);
+  text-align: center;
+  margin-bottom: 0;
+}
+
 .case-figure {
   margin: 2.5rem 0 0;
   border: 1px solid var(--line);
