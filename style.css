@@ -451,7 +451,36 @@ footer {
 .footer-wrap {
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.footer-wrap a {
+  color: var(--accent, #6ee7b7);
+  text-decoration: none;
+}
+
+.footer-wrap a:hover {
+  text-decoration: underline;
+}
+
+.ai-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted, #94a3b8);
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+.ai-badge:hover {
+  color: var(--text, #f8fafc);
+  border-color: var(--accent, #6ee7b7);
 }
 
 @media (max-width: 860px) {
