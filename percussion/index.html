@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Percussion composition from friction to prototype — UX research, 613-record DAW survey analysis, silent interface concept, and Perc Comp v0.6.2 Windows VST3 and standalone progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Percussion Composition &amp; Perc Comp v0.6.2 | Aaron Spoonts">
+  <meta property="og:description" content="From a personal workflow frustration to UX research, 613-record DAW survey analysis, and a working C++/JUCE Windows VST3 and standalone prototype (v0.6.2).">
+  <meta property="og:image" content="https://thoughtformer.github.io/assets/percussion/native-editor.png">
+  <meta property="og:url" content="https://thoughtformer.github.io/percussion/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Percussion Composition &amp; Perc Comp v0.6.2 | Aaron Spoonts</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="case-page">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">← Aaron Spoonts</a>
+      <nav aria-label="Case study navigation">
+        <a href="#story">UX Research</a>
+        <a href="#data">Data Analysis</a>
+        <a href="#prototype">Perc Comp v0.6.2</a>
+        <a href="#roadmap">Roadmap &amp; Limits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="case-hero">
+      <div class="container">
+        <p class="eyebrow">UX Research &amp; Prototype Progress · Thoughtformer Studio · Early Test Build (v0.6.2)</p>
+        <h1>Percussion composition, from friction to prototype</h1>
+        <p class="hero-copy">
+          A personal workflow frustration—hearing a kick but not a snare together while switching between
+          sequencers and sound destinations—became a structured UX research case study, a reproducible
+          analysis of 613 DAW survey records, a silent interface concept, and a working Windows VST3 and
+          standalone prototype (<strong>Perc Comp v0.6.2</strong>) built in C++ and JUCE.
+          <em>No external participant study yet; source repositories remain private while under review.</em>
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#prototype">See Perc Comp v0.6.2</a>
+          <a class="button secondary" href="#roadmap">What works &amp; next milestones</a>
+          <a class="button secondary" href="../index.html#contact">Ask about the research</a>
+        </div>
+
+        <figure class="case-figure">
+          <img src="../assets/percussion/native-editor.png" alt="Perc Comp v0.6.2 native Windows editor showing named percussion lanes, velocity hits, Extend, joined BAR counter, Template menu, Live MIDI out, and Internal sounds">
+          <figcaption>Perc Comp v0.6.2 native editor: named percussion lanes, audition-on-click, internal sounds or custom WAV per lane, Extend, joined bar counter, and 17 original starter templates.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="story" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">1. UX Case Study</p>
+        <h2>Making the first creative action accessible without hiding depth.</h2>
+        <div class="case-grid-3">
+          <article class="skill-group">
+            <h3>The starting friction</h3>
+            <p>
+              Initial first-use experience with MIDI sequencers and drum tools highlighted repeated
+              configuration interrupts: routing a sound destination, mapping kits, and navigating
+              setup steps before hearing a basic rhythm together.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Design direction</h3>
+            <p>
+              Let a composer place and hear a rhythm immediately on a recognizable piano-roll grid
+              with named lanes and ready internal sounds, then reveal deeper controls—Evolve,
+              cycles, rolls, and recording—when the idea calls for them.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Honest research status</h3>
+            <p>
+              Includes a comparative workflow review, literature review, silent visual prototype,
+              visual navigation pilot, and heuristic inspection. No external musician study has
+              been run yet, so the concept is not participant-validated.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="section">
+      <div class="container">
+        <p class="section-kicker">2. Reproducible Data Analysis</p>
+        <h2>Separating search effort from creative outcomes across three datasets.</h2>
+        <div class="case-grid-2">
+          <article class="skill-group">
+            <h3>DAW Usage Survey (2023)</h3>
+            <p>
+              Checksum-verified secondary analysis of Ludovico, Avanzini, and Presti's CC0 dataset
+              (University of Milan Dataverse): <strong>613 respondent records</strong> and
+              <strong>1,177 use-case records</strong> normalized in Python and SQLite, keeping
+              respondent-level and multi-DAW use-case denominators strictly separate.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Adjacent visual-search &amp; creative-writing evidence</h3>
+            <p>
+              In a visual-search subset, median search time rose from <strong>2.35s</strong> (lowest
+              element-count quartile) to <strong>2.96s</strong> (highest). In a separate writing
+              experiment, mean novelty rose from <strong>3.86 to 4.17 / 9</strong> alongside longer
+              median sessions (<strong>7.45 to 11.15 min</strong>). Kept strictly separate as
+              descriptive context—not causal proof about music software.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">3. Perc Comp v0.6.2 Progress</p>
+        <h2>Working Windows VST3 and standalone prototype in C++ / JUCE.</h2>
+        <div class="case-grid-2">
+          <figure class="case-figure">
+            <img src="../assets/percussion/evolve-review.png" alt="Perc Comp v0.6.2 Evolve and Mutate dialog showing A Original and B Candidate preview, Direction Add ghosts, Intensity slider, and orange diff markers">
+            <figcaption><strong>Reversible Evolve / Mutate:</strong> preview Original vs. Candidate before inserting, lock aspects, name versions, and inspect changed candidate hits highlighted in orange.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="../assets/percussion/recording-review.png" alt="Perc Comp v0.6.2 Record and Review dialog showing keyboard drum pads, trim leading silence, optional quantization, take grid, and Commit to track">
+            <figcaption><strong>Compact Record &amp; Review:</strong> play along with source-song preview, optional first-hit arming, pad-to-lane routing, group take editing, and reversible timing/swing inference.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-grid-2" style="margin-top:1.5rem;">
+          <article class="skill-group">
+            <h3>What works today (v0.6.2)</h3>
+            <p>
+              Continuous piano-roll percussion editor with named lanes, audition-on-click, internal
+              default sounds or custom WAV per lane, <strong>17 original genre-specific starter
+              templates</strong> (1–128 bars) with Save/Proceed/Cancel guards, <strong>Extend</strong>
+              bar repetition with one-step Undo, joined <code>- BAR +</code> counter, editable
+              keyboard shortcuts, reversible Evolve/Mutate, Record &amp; Review, finite-range lane
+              cycles, momentary/latch rolls, and editable MIDI export.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Verified checks</h3>
+            <p>
+              Built on Windows x64 (MSVC 19.44, pinned JUCE 8.0.10, $0 acquisition spend).
+              <strong>5/5 native offline regression suites</strong> and <strong>1/1 core-only
+              suite</strong> pass. The installed v0.6.2 VST3 passed an actual offline render into
+              Drumlabooh (<strong>15 note-ons, 15 note-offs, finite nonzero audio energy
+              67.9316</strong>) with sounding kit state retained across receiver recreation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="container">
+        <p class="section-kicker">4. Roadmap &amp; Honest Boundaries</p>
+        <h2>Next three milestones and what is not validated yet.</h2>
+        <div class="case-grid-3">
+          <article class="skill-group">
+            <h3>Next: Finish 0.6 — Independent timing</h3>
+            <p>
+              Continuous cross-loop phase, queued launch timing, pocket controls, group recipes,
+              and saved recipe presets so timing cycles move beyond finite arrangement spans.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Then: 0.7 — Connected instruments</h3>
+            <p>
+              Versioned semantic articulation profiles, guided unresolved-role setup, target-aware
+              export, and verified Waveform DAW routing across two real receiving plugins.
+            </p>
+          </article>
+          <article class="skill-group">
+            <h3>Later: 0.8 — Content &amp; expressive playback</h3>
+            <p>
+              Bounded folder scanning, curated optional sound content with explicit rights and hash
+              inventories, saved sound identity, and reliable relink.
+            </p>
+          </article>
+        </div>
+
+        <div class="skill-group" style="margin-top:1.5rem;padding:1.6rem;">
+          <h3>Current boundaries &amp; unverified areas</h3>
+          <p>
+            Engineering tests establish deterministic behavior, not musical quality or
+            creativity/productivity gains. <strong>Waveform-specific DAW routing</strong>, real-device
+            hardware latency, and hands-on human listening checks remain open. There is no count-in,
+            metronome, audio transcription, sound-library scanner, or internal external-plugin
+            hosting yet. Source repositories (<code>perc-comp-utility</code>,
+            <code>percussion-composition-ux-case-study</code>, and
+            <code>music-workflow-data-analysis</code>) remain private while publication and data
+            redistribution checks are completed, and no binary <code>.exe</code> is distributed in
+            Git.
+          </p>
+          <p style="margin-top:0.75rem;">
+            <strong>My role:</strong> Problem framing, UI/UX research and design, requirements,
+            and prototype testing—directing AI-automated workflows, scoped roles, and routing
+            throughout development.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt contact-section">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker">Follow up</p>
+          <h2>Interested in the UX research or prototype?</h2>
+          <p>
+            Questions, musician feedback, or collaboration notes are welcome at
+            <a class="text-link" href="mailto:thoughtformerstudio@proton.me">thoughtformerstudio@proton.me</a>.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:thoughtformerstudio@proton.me">Email thoughtformerstudio@proton.me <span>↗</span></a>
+          <a href="../index.html#work">All featured work <span>←</span></a>
+          <a href="../index.html">Back to portfolio <span>←</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© 2026 Aaron Spoonts · Thoughtformer Studio Commons</span>
+      <span>Built on GitHub Pages</span>
+    </div>
+  </footer>
+</body>
+</html>
