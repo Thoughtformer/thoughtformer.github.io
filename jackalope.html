@@ -12,6 +12,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>J.A.C.K.A.L.O.P.E. | Case Study — Aaron Spoonts</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .tour-bar{display:flex;align-items:center;gap:.6rem;margin:1.5rem 0 1rem}
+    .tour-pills{display:flex;gap:.5rem;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;flex:1;padding:2px}
+    .tour-pills::-webkit-scrollbar{display:none}
+    .tour-pill,.tour-arrow{font:inherit;font-size:.9rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem;cursor:pointer;white-space:nowrap}
+    .tour-arrow{flex:none;width:2.4rem;height:2.4rem;padding:0;font-size:1.1rem}
+    .tour-pill:hover,.tour-arrow:hover{color:var(--text);border-color:var(--accent)}
+    .tour-pill[aria-selected=true]{color:#0b0f14;background:var(--accent);border-color:var(--accent);font-weight:600}
+    .tour-pill:focus-visible,.tour-arrow:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+    .tour-stage{position:relative}
+    .tour-slide{display:none;margin:0}
+    .tour-slide.is-active{display:block;animation:tourfade .6s ease}
+    .tour-slide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius)}
+    .tour-slide figcaption{margin-top:.75rem;color:var(--muted);font-size:.95rem}
+    .tour-slide figcaption strong{color:var(--text)}
+    @keyframes tourfade{from{opacity:0}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.tour-slide.is-active{animation:none}}
+  </style>
 </head>
 <body class="case-page">
   <header class="site-header">
@@ -44,14 +62,14 @@
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
         </div>
 
-        <figure class="case-figure">
-          <img src="assets/jackalope/demo.gif?v=0.3.2" alt="Animated demo of J.A.C.K.A.L.O.P.E. v0.3.2 showing the control room layout, Accounts, Settings, the Welcome screen and the in-app Guide" style="display:block;width:100%;height:auto;">
-          <figcaption>A short tour of v0.3.2: the control room, Accounts, Settings, the Welcome screen and the in-app Guide.</figcaption>
-        </figure>
-        <figure class="case-figure">
-          <img src="assets/jackalope/hero-control-room.png?v=0.3.2" alt="J.A.C.K.A.L.O.P.E. v0.3.2 control room: Claude Code, Codex and Antigravity in terminal tabs, docked web chats, and Files, Editor, Changes and Log Editor panes" style="display:block;width:100%;height:auto;">
-          <figcaption>The default flow-state layout. Private details are redacted.</figcaption>
-        </figure>
+        <div class="tour" aria-roledescription="carousel" aria-label="J.A.C.K.A.L.O.P.E. v0.3.2 tour">
+          <div class="tour-bar">
+            <button type="button" class="tour-arrow" data-dir="-1" aria-label="Previous screen">&#8592;</button>
+            <div class="tour-pills" role="tablist" aria-label="Screens"><button type="button" class="tour-pill" role="tab" aria-selected="true" data-i="0">Control room</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="1">Files, editor, diffs</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="2">Themes: Dracula</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="3">Themes: Synthwave</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="4">Themes: Nord</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="5">Skills library</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="6">Safety and alerts</button><button type="button" class="tour-pill" role="tab" aria-selected="false" data-i="7">Guided first run</button></div>
+            <button type="button" class="tour-arrow" data-dir="1" aria-label="Next screen">&#8594;</button>
+          </div>
+          <div class="tour-stage" aria-live="off"><figure class="tour-slide is-active" data-i="0"><img src="assets/jackalope/hero-control-room.png?v=0.3.2" alt="J.A.C.K.A.L.O.P.E. control room with three AI coding agents in terminal tabs, docked web chats, and Files, Editor, Changes and Log Editor panes" loading="eager"><figcaption><strong>Control room.</strong> Claude Code, Codex and Antigravity in terminal tabs, docked web chats, and Files, Editor, Changes and Log Editor panes. Private details are redacted.</figcaption></figure><figure class="tour-slide" data-i="1"><img src="assets/jackalope/slides/workbench.png?v=0.3.2" alt="J.A.C.K.A.L.O.P.E. workbench on a demo project showing the file tree, an open source file, a changed-files list and a diff" loading="eager"><figcaption><strong>Files, editor, diffs.</strong> A project loaded in the default flow-state layout: file tree, open editor, the Changes list and a live diff in the Log Editor.</figcaption></figure><figure class="tour-slide" data-i="2"><img src="assets/jackalope/slides/theme-dracula.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. workbench in the Dracula theme" loading="lazy"><figcaption><strong>Themes: Dracula.</strong> Settings offers ten theme presets. The same layout in Dracula.</figcaption></figure><figure class="tour-slide" data-i="3"><img src="assets/jackalope/slides/theme-synthwave.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. workbench in the Synthwave theme" loading="lazy"><figcaption><strong>Themes: Synthwave.</strong> Switch themes live. The same layout in Synthwave.</figcaption></figure><figure class="tour-slide" data-i="4"><img src="assets/jackalope/slides/theme-nord.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. workbench in the Nord theme" loading="lazy"><figcaption><strong>Themes: Nord.</strong> The same layout in Nord.</figcaption></figure><figure class="tour-slide" data-i="5"><img src="assets/jackalope/slides/skills.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. Library showing Workflows, Roles and a filterable Skills list" loading="lazy"><figcaption><strong>Skills library.</strong> The Library holds Workflows, Roles and Skills, with search plus source and install filters. Roles are where backups are assigned.</figcaption></figure><figure class="tour-slide" data-i="6"><img src="assets/jackalope/slides/settings.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. Settings page with display, notification and chat options beside a keybindings table" loading="lazy"><figcaption><strong>Safety and alerts.</strong> Warn before pasting secrets, route around exhausted providers, desktop alerts, and rebindable keyboard shortcuts.</figcaption></figure><figure class="tour-slide" data-i="7"><img src="assets/jackalope/slides/welcome.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. Welcome dialog explaining the name and offering guided setup" loading="lazy"><figcaption><strong>Guided first run.</strong> The Welcome screen explains the backronym and offers guided setup: install helpers, pick a layout, sign in.</figcaption></figure></div>
+        </div>
       </div>
     </section>
 
@@ -160,5 +178,22 @@
       <span>Built with AI assistance, directed and reviewed by me. <a href="how-i-work/">How I work →</a></span>
     </div>
   </footer>
+  <script>
+    (function(){
+      var tour=document.querySelector('.tour');if(!tour)return;
+      var slides=[].slice.call(tour.querySelectorAll('.tour-slide')),pills=[].slice.call(tour.querySelectorAll('.tour-pill')),cur=0,timer=null,stopped=false;
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function show(i){cur=(i+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('is-active',k===cur)});
+        pills.forEach(function(p,k){p.setAttribute('aria-selected',k===cur?'true':'false')});
+        var p=pills[cur],c=p.parentNode;c.scrollTo({left:p.offsetLeft-c.clientWidth/2+p.clientWidth/2,behavior:'smooth'});}
+      function start(){if(reduce||stopped)return;clearInterval(timer);timer=setInterval(function(){show(cur+1)},8000)}
+      function stop(){stopped=true;clearInterval(timer)}
+      pills.forEach(function(p,k){p.addEventListener('click',function(){stop();show(k)})});
+      [].forEach.call(tour.querySelectorAll('.tour-arrow'),function(a){a.addEventListener('click',function(){stop();show(cur+(+a.dataset.dir))})});
+      tour.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){stop();show(cur-1)}else if(e.key==='ArrowRight'){stop();show(cur+1)}});
+      tour.addEventListener('mouseenter',function(){clearInterval(timer)});tour.addEventListener('mouseleave',start);
+      start();
+    })();
+  </script>
 </body>
 </html>
