@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nocht case study — a local-first desktop app and CLI that inspects every piece of file metadata, cleans a copy, and proves it worked.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nocht | Case Study — Aaron Spoonts">
+  <meta property="og:description" content="Local-first metadata inspector and cleaner for Windows. Inspect, clean a copy, verify, and get a proof-of-clean report. Nothing leaves your device.">
+  <meta property="og:image" content="https://thoughtformer.github.io/assets/nocht/nocht-preview.png">
+  <meta property="og:url" content="https://thoughtformer.github.io/nocht/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Nocht | Case Study — Aaron Spoonts</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .status-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+    .chip{display:inline-block;padding:.25rem .7rem;border:1px solid #26313d;border-radius:999px;font-size:.78rem;color:#a8b3c2;background:#151e28}
+    .chip.ok{border-color:#72e0c2;color:#72e0c2}
+    .chip.wip{border-color:#e0c872;color:#e0c872}
+    .rm{list-style:none;margin:1.5rem 0 0;padding:0;border-left:2px solid #26313d}
+    .rm li{position:relative;padding:0 0 1.6rem 1.6rem}
+    .rm li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:#151e28;border:2px solid #4b5a6b}
+    .rm li.done::before{background:#72e0c2;border-color:#72e0c2}
+    .rm li.now::before{background:#e0c872;border-color:#e0c872}
+    .rm h3{margin:0 0 .2rem;font-size:1.05rem}
+    .rm .tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#a8b3c2}
+    .rm p{margin:.3rem 0 0;color:#a8b3c2}
+    .terminal{white-space:pre;background:#0d1117;border:1px solid #26313d;border-radius:10px;padding:1.1rem 1.25rem;overflow-x:auto;font-size:.88rem;line-height:1.7;color:#d6dee8}
+    .terminal .c{color:#6b7a8c}
+  </style>
+</head>
+<body class="case-page">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">← Aaron Spoonts</a>
+      <nav aria-label="Case study navigation">
+        <a href="#what">What it does</a>
+        <a href="#views">Screens</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="case-hero">
+      <div class="container">
+        <p class="eyebrow">Case Study · Thoughtformer Studio · In active development</p>
+        <h1>Nocht</h1>
+        <p class="hero-copy">
+          <strong>Nocht</strong> (Irish for “bare”) is a local-first file metadata inspector and cleaner.
+          It extracts every piece of metadata, including deeply hidden data, then cleans a <em>copy</em>
+          so only what the file needs to function remains, and verifies the result. A dark, minimal
+          Windows desktop app and a CLI share one Go engine. Nothing ever leaves your device.
+        </p>
+        <div class="status-row">
+          <span class="chip ok">Inspect · shipped</span>
+          <span class="chip ok">Clean + verify · shipped</span>
+          <span class="chip ok">Recursive cleaning · shipped</span>
+          <span class="chip ok">Proof-of-clean report · shipped</span>
+          <span class="chip wip">Hidden document content · in progress</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button primary" href="#views">See it in action</a>
+          <a class="button secondary" href="#roadmap">Roadmap</a>
+        </div>
+
+        <figure class="case-figure">
+          <img src="../assets/nocht/inspect.png" alt="Nocht desktop app Inspect tab showing a file queue and a table of extracted metadata including GPS, device, author and trailing data">
+          <figcaption>Inspect: drop or pick several files, then see every tag grouped and filterable, with CSV and PDF export. Screens use synthetic sample data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="what" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">What it does</p>
+        <h2>Inspect, clean, prove. Without touching the original.</h2>
+        <div class="case-grid-3">
+          <article class="skill-group">
+            <h3>Inspect everything</h3>
+            <p>ExifTool-backed extraction plus a deep scan for what ordinary viewers miss: data hidden after a JPEG or PNG end marker, PDF revision history, trailing ZIP data and embedded file signatures. Formats are detected by magic bytes, not by extension.</p>
+          </article>
+          <article class="skill-group">
+            <h3>Clean surgically</h3>
+            <p>Choose categories (location, author, device, dates, thumbnails, comments, history, embedded XMP/IPTC, trailing data) or one “everything non-essential” box. JPEG, PNG and WebP are rewritten at the segment level with no re-encoding. Output is always <code>name_cleaned.ext</code> beside the original, which is never modified.</p>
+          </article>
+          <article class="skill-group">
+            <h3>Clean what's inside, too</h3>
+            <p>Office files (DOCX, XLSX, PPTX), ZIP archives and PDFs are cleaned recursively. A GPS-tagged photo embedded in a Word document or a PDF attachment is found and cleaned, with depth, size and path-traversal limits that fail loudly instead of silently skipping.</p>
+          </article>
+        </div>
+
+        <div class="case-grid-2" style="margin-top:1.5rem;">
+          <article class="skill-group" style="padding:1.5rem;">
+            <h3>Every clean is verified</h3>
+            <p>The output is re-extracted and diffed against the input, then checked to confirm the file still opens. Anything that remains is listed with a reason: “required by format” or “could not remove”. Nocht tells you what it could not do.</p>
+          </article>
+          <article class="skill-group" style="padding:1.5rem;">
+            <h3>Proof-of-clean reports</h3>
+            <p>A JSON report records input and output SHA-256 hashes, tool versions, categories and the nested result tree. <code>nocht verify-report</code> re-hashes the files and fails loudly on tampering. Reports contain only tag names, groups and hashes. Never metadata values, usernames or full paths, which a test enforces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="views" class="section">
+      <div class="container">
+        <p class="section-kicker">Screens &amp; CLI</p>
+        <h2>One queue, a few clear choices, a visible before and after.</h2>
+        <div class="case-grid-2">
+          <figure class="case-figure">
+            <img src="../assets/nocht/clean-options.png" alt="Nocht Clean tab with category checkboxes and an Everything non-essential toggle">
+            <figcaption>Clean: categories start checked. Options a loaded file does not support are greyed out, computed from what is actually inside it.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="../assets/nocht/clean-result.png" alt="Nocht Clean result showing 11 entries before and 0 after, validation status, and an embedded image inside a DOCX with GPS removed">
+            <figcaption>Result: before and after counts, validation, the nested tree of embedded files, and a Save report action.</figcaption>
+          </figure>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <div class="terminal" role="img" aria-label="Example Nocht command line usage"><span class="c"># inspect, then clean a copy and write a proof report</span>
+nocht inspect photo.jpg
+nocht inspect -f pdf -o report.pdf photo.jpg
+nocht clean -all --report photo.jpg
+nocht clean -only gps,comments photo.jpg
+nocht clean -all -r "C:\Pictures"            <span class="c"># whole folder, recursive</span>
+nocht verify-report photo_cleaned.jpg.report.json</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <p class="section-kicker">System overview</p>
+        <h2>One Go core, two front-ends, bundled local tools.</h2>
+        <div class="diagram-frame" role="img" aria-label="Architecture diagram: the Wails desktop UI and the CLI both call a shared Go core made of extract, clean, verify, export and report packages, which use bundled ExifTool and qpdf.">
+          <svg viewBox="0 0 920 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#72e0c2"/>
+              </marker>
+            </defs>
+            <rect x="16" y="20" width="215" height="80" rx="12" fill="#151e28" stroke="#72e0c2" stroke-width="1.5"/>
+            <text x="123" y="52" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">Desktop app</text>
+            <text x="123" y="74" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">Wails + WebView2 · HTML/CSS/JS</text>
+            <rect x="16" y="130" width="215" height="80" rx="12" fill="#151e28" stroke="#72e0c2" stroke-width="1.5"/>
+            <text x="123" y="162" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">CLI</text>
+            <text x="123" y="184" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">Go standard library only</text>
+
+            <rect x="315" y="30" width="285" height="180" rx="12" fill="#151e28" stroke="#26313d" stroke-width="1.5"/>
+            <text x="457" y="58" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">Shared Go core</text>
+            <text x="457" y="86" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">extract · clean (+ recursion)</text>
+            <text x="457" y="108" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">verify · export (CSV, PDF)</text>
+            <text x="457" y="130" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">report · format detection</text>
+            <text x="457" y="152" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">safe subprocess + file handling</text>
+            <text x="457" y="188" text-anchor="middle" fill="#72e0c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">core never imports the UI</text>
+
+            <rect x="685" y="60" width="215" height="120" rx="12" fill="#151e28" stroke="#26313d" stroke-width="1.5"/>
+            <text x="792" y="92" text-anchor="middle" fill="#edf2f7" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">Bundled local tools</text>
+            <text x="792" y="116" text-anchor="middle" fill="#a8b3c2" font-family="Inter,Segoe UI,sans-serif" font-size="12">ExifTool · qpdf</text>
+            <text x="792" y="148" text-anchor="middle" fill="#72e0c2" font-family="Inter,Segoe UI,sans-serif" font-size="11">timeouts · no shell · no network</text>
+
+            <line x1="231" y1="60" x2="311" y2="100" stroke="#72e0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <line x1="231" y1="170" x2="311" y2="140" stroke="#72e0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+            <line x1="600" y1="120" x2="681" y2="120" stroke="#72e0c2" stroke-width="1.6" marker-end="url(#arrow)"/>
+          </svg>
+        </div>
+
+        <div class="meta-strip">
+          <div class="skill-group"><span>Stack</span><p>Go, Wails v2 desktop, ExifTool, qpdf</p></div>
+          <div class="skill-group"><span>Why hybrid</span><p>ExifTool for thousands of read tags; Go-native cleaners where it cannot be safe: PDF history, Office internals, trailing data, recursion</p></div>
+          <div class="skill-group"><span>Local only</span><p>No telemetry, accounts or network calls in app code. A test fails the build if a network import appears</p></div>
+          <div class="skill-group"><span>Source</span><p>Private while it evolves. Architecture and screens are shareable</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <div class="container">
+        <p class="section-kicker">Direction</p>
+        <h2>Where Nocht is going.</h2>
+        <p class="hero-copy" style="max-width:46rem;">
+          From “clean this file” toward “make leaking metadata hard to do by accident”: presets
+          for real situations, gates for automation, and plain-language explanations. No dates promised.
+        </p>
+
+        <ol class="rm">
+          <li class="done"><span class="tag">Shipped · S1</span><h3>Inspect, clean and verify</h3><p>JPEG, PNG, WebP, PDF and Office cleaners; deep scan; verification with remaining-entries reasons; desktop app with drag and drop and batch queue; CLI; portable Windows build with bundled tools.</p></li>
+          <li class="done"><span class="tag">Shipped · S2</span><h3>Recursive and embedded cleaning</h3><p>Office embedded media, ZIP members, PDF attachments and embedded JPEGs, with safety limits and tests that plant GPS data inside nested files.</p></li>
+          <li class="done"><span class="tag">Shipped · S3</span><h3>Proof-of-clean report</h3><p>Hash-based JSON report, privacy-reviewed schema, <code>verify-report</code> tamper check and a Save report action in the app.</p></li>
+          <li class="now"><span class="tag">In progress · S4</span><h3>Hidden document content</h3><p>Hidden sheets, slides, rows and columns; hidden or near-invisible text and speaker notes; recorded usernames and local paths inside Office XML, wired into Inspect, Clean and reports.</p></li>
+          <li><span class="tag">Next · S5</span><h3>Profiles and policy</h3><p>Presets such as Journalist, Legal filing, Social media and Maximum in both CLI and desktop, plus keep-lists as a documented JSON profile (“remove everything except copyright”).</p></li>
+          <li><span class="tag">Planned · S6</span><h3>Automation</h3><p><code>nocht check</code> as a pass/fail upload gate for CI, <code>nocht audit</code> for read-only folder risk summaries, then watch-folder cleaning.</p></li>
+          <li><span class="tag">Planned · S7</span><h3>“What this file reveals”</h3><p>Rule-based, offline plain-language findings with severity, for example “This file reveals where it was created”. No AI, no network, each rule tested against false positives.</p></li>
+          <li><span class="tag">Later · S8</span><h3>Wider coverage</h3><p>Audio and video (stream copy only), entropy scan for hidden payloads, an opt-in flatten-to-pixels PDF mode, signed and printable reports, macOS and Linux, and a Windows installer as the final release gate.</p></li>
+        </ol>
+
+        <div class="skill-group" style="margin-top:1rem;padding:1.3rem 1.5rem;">
+          <h3>Honest limits</h3>
+          <p>
+            Nocht removes metadata and hidden data. It does not remove writing-style fingerprints, camera
+            sensor noise or printer tracking dots, and it is not an anonymity tool. Today it is Windows only;
+            PDF recursion covers JPEG images and attachments; reports are unsigned; there is no installer yet.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt contact-section">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-kicker">Get in touch</p>
+          <h2>Questions or feedback?</h2>
+          <p>
+            Nocht is in private development. I'm happy to talk about the architecture or show a walkthrough:
+            <a class="text-link" href="mailto:thoughtformerstudio@proton.me">thoughtformerstudio@proton.me</a>.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="../index.html">Back to portfolio <span>←</span></a>
+          <a href="../how-i-work/">How I work <span>→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© 2026 Aaron Spoonts · Thoughtformer Studio Commons</span>
+      <span>Built with AI assistance, directed and reviewed by me. <a href="../how-i-work/">How I work →</a></span>
+    </div>
+  </footer>
+</body>
+</html>
