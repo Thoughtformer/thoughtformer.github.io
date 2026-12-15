@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="J.A.C.K.A.L.O.P.E. case study — a local, zero-dependency Windows workbench for running and comparing AI coding agents side by side.">
+  <meta name="description" content="J.A.C.K.A.L.O.P.E. case study (v0.3.2) — a local, zero-dependency Windows control room for running Claude Code, Codex and Antigravity side by side with docked web chats, roles with backups and usage-aware routing.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="J.A.C.K.A.L.O.P.E. | Case Study — Aaron Spoonts">
-  <meta property="og:description" content="Local Windows workbench for running and comparing AI coding agents side by side with isolated Git worktrees and merge guards.">
-  <meta property="og:image" content="https://thoughtformer.github.io/assets/jackalope/workbench-preview.png">
+  <meta property="og:description" content="Local Windows control room for AI coding agents: paid CLIs and docked web chats, roles with backups, usage-aware routing and a ledger of which agent did what. v0.3.2.">
+  <meta property="og:image" content="https://thoughtformer.github.io/assets/jackalope/hero-control-room.png">
   <meta property="og:url" content="https://thoughtformer.github.io/jackalope.html">
   <meta name="twitter:card" content="summary_large_image">
   <title>J.A.C.K.A.L.O.P.E. | Case Study — Aaron Spoonts</title>
@@ -18,6 +18,8 @@
     <div class="container nav-wrap">
       <a class="brand" href="index.html">← Aaron Spoonts</a>
       <nav aria-label="Case study navigation">
+        <a href="#changes">What changed</a>
+        <a href="#measured">Measured</a>
         <a href="#decisions">Decisions</a>
         <a href="#views">Compare &amp; Guards</a>
         <a href="#architecture">Architecture</a>
@@ -35,21 +37,55 @@
           <strong>Joint Agent Command Kit Auditing Locally Orchestrated Parallel Executions</strong> —
           a local, Windows-first desktop workbench and headless CLI for developers who run multiple
           AI coding agents daily and want terminals, docked chats, files, diffs, parallel worktree
-          comparisons, and merge guards in one zero-dependency tool.
+          comparisons, and merge guards in one zero-dependency tool. Current release: <strong>v0.3.2</strong>.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/releases" target="_blank" rel="noopener noreferrer">Download</a>
+          <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">Guide</a>
+          <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/blob/main/docs/AGENT-HANDBOOK.md" target="_blank" rel="noopener noreferrer">Agent handbook</a>
         </div>
 
         <figure class="case-figure">
-          <video autoplay loop muted playsinline poster="assets/jackalope/workbench-preview.png" style="display:block;width:100%;height:auto;">
-            <source src="assets/jackalope/jackalope-demo.webm" type="video/webm">
-            <img src="assets/jackalope/workbench-preview.png" alt="J.A.C.K.A.L.O.P.E. tiling workbench">
-          </video>
-          <figcaption>Interactive feature walkthrough: connected agents with DOGIES Daily/Weekly quota hover percentages, multi-tab chat, live file editing &amp; expandable Log Editor, instant theme presets (Default Dark, Green CRT, Dracula), Accounts &amp; task routing, Skills Library, Settings &amp; keybindings, parallel worktree compare, and merge guard enforcement.</figcaption>
+          <img src="assets/jackalope/demo.gif" alt="J.A.C.K.A.L.O.P.E. demo: control room, accounts, settings, welcome screen and guide" style="display:block;width:100%;height:auto;">
+          <figcaption>A short tour: the control room layout, Accounts, Settings, the Welcome screen and the in-app Guide.</figcaption>
         </figure>
+        <figure class="case-figure">
+          <img src="assets/jackalope/hero-control-room.png" alt="J.A.C.K.A.L.O.P.E. control room: three AI coding agents in terminal tabs, docked web chats, files, changes and editor panes" style="display:block;width:100%;height:auto;">
+          <figcaption>The control room: Claude Code, Codex and Antigravity in terminal tabs, docked web chats, and Files, Editor, Changes and Log Editor panes. Private details are redacted.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="changes" class="section">
+      <div class="container">
+        <p class="section-kicker">Progress</p>
+        <h2>What changed since v0.1.0.</h2>
+        <ul class="body-copy">
+          <li><strong>Guided first-run setup</strong> that installs helpers, picks a starter layout and walks through sign-in.</li>
+          <li><strong>Roles with backups and usage-aware routing</strong> that skips agents under 5% remaining, with a Why line for each choice.</li>
+          <li><strong>A ledger</strong> of which agent did what.</li>
+          <li><strong>Docked free web chats</strong> (ChatGPT, Claude, Gemini, Grok) next to the paid CLI agents.</li>
+          <li><strong>A Windows release ZIP</strong> with Node.js bundled.</li>
+          <li><strong>An agent handbook</strong> that lets any agent explain and set up Jackalope.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="measured" class="section section-alt">
+      <div class="container split">
+        <div>
+          <p class="section-kicker">Benchmark</p>
+          <h2>Measured, not assumed.</h2>
+        </div>
+        <div class="body-copy">
+          <p>
+            The built-in blind-scored benchmark harness ran 96 cross-judged runs across Claude Code,
+            Codex and Antigravity. Quality was similar on most coding tasks. Speed varied roughly 2 to 4
+            times, with Claude Code the fastest, and review quality favored Antigravity.
+          </p>
+          <p>The tasks are small synthetic ones, so treat the results as a guide for routing, not a verdict.</p>
+        </div>
       </div>
     </section>
 
@@ -160,19 +196,23 @@
         </div>
         <div class="body-copy">
           <p>
-            Before publishing, J.A.C.K.A.L.O.P.E. went through four red-team review rounds by Claude
-            (Anthropic), directed by me, against exported <code>git archive</code> snapshots. Those
-            reviews caught real
-            defects—including a preview-worker token scrape, untracked files bypassing commit secret
-            scanning, glob matching edge cases, and a verify-timeout grandchild hang—and every
-            finding was closed with a regression test encoding the exact reproduction.
+            Before the first release, J.A.C.K.A.L.O.P.E. went through four red-team review rounds by
+            Claude (Anthropic), directed by me, against exported <code>git archive</code> snapshots.
+            Those reviews caught real defects, including a preview-worker token scrape, untracked files
+            bypassing commit secret scanning, glob matching edge cases, and a verify-timeout grandchild
+            hang, and each finding was closed with a regression test.
           </p>
           <p>
-            Built with AI coding agents under my own architectural direction, manual review, and an
-            85-test automated suite running on both <code>windows-latest</code> (including desktop
-            host compilation and headless Edge UI proof) and <code>ubuntu-latest</code> CI.
+            CI runs on every push and pull request on <code>ubuntu-latest</code> and
+            <code>windows-latest</code> (including desktop host compilation and a headless Edge UI proof).
+            Guard tests cover the merge and paste guards, and release builds are tried on a clean machine
+            in Windows Sandbox.
           </p>
-        </div>
+          <p>
+            <strong>How it was built:</strong> designed and directed by Aaron Spoonts, with AI coding
+            agents doing much of the implementation under specification, review and test gates.
+          </p>
+</div>
       </div>
 
       <div class="container">
@@ -209,8 +249,9 @@
         </div>
         <div class="contact-links">
           <a href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub repository <span>↗</span></a>
-          <a href="https://github.com/Thoughtformer/jackalope/releases" target="_blank" rel="noopener noreferrer">Windows desktop release <span>↗</span></a>
-          <a href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">User &amp; agent Guide <span>↗</span></a>
+          <a href="https://github.com/Thoughtformer/jackalope/releases/latest" target="_blank" rel="noopener noreferrer">Windows desktop release <span>↗</span></a>
+          <a href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">User guide <span>↗</span></a>
+          <a href="https://github.com/Thoughtformer/jackalope/blob/main/docs/AGENT-HANDBOOK.md" target="_blank" rel="noopener noreferrer">Agent handbook <span>↗</span></a>
           <a href="index.html">Back to portfolio <span>←</span></a>
         </div>
       </div>
