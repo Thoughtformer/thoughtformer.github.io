@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Nocht logo mark">
+  <title>Nocht</title>
+  <!-- Dark obsidian tile with subtle rim so the mark holds contrast on both light and dark backgrounds -->
+  <path d="M16 1 H48 A15 15 0 0 1 63 16 V48 A15 15 0 0 1 48 63 H16 A15 15 0 0 1 1 48 V16 A15 15 0 0 1 16 1 Z" fill="#111318" stroke="#323846" stroke-width="2"/>
+  <!-- Bare core: unbroken left stem and 3:4:5 diagonal -->
+  <path d="M12 12 H22 L52 52 H42 L20 22.67 V52 H12 Z" fill="#e6e8ee"/>
+  <!-- Stripped metadata layer: upper-right wedge sheared cleanly away -->
+  <path d="M44 12 H52 V42 L44 31.33 Z" fill="#6fd1a0"/>
+</svg>

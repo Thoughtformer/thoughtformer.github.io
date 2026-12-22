@@ -7,7 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nocht | Case Study — Aaron Spoonts">
   <meta property="og:description" content="Local-first metadata inspector and cleaner for Windows. Inspect, clean a copy, verify, and get a proof-of-clean report. Nothing leaves your device.">
-  <meta property="og:image" content="https://thoughtformer.github.io/assets/nocht/nocht-preview.png">
+  <meta property="og:image" content="https://thoughtformer.github.io/assets/nocht/poster.png">
   <meta property="og:url" content="https://thoughtformer.github.io/nocht/">
   <meta name="twitter:card" content="summary_large_image">
   <title>Nocht | Case Study — Aaron Spoonts</title>
@@ -45,8 +45,9 @@
   <main id="top">
     <section class="case-hero">
       <div class="container">
-        <p class="eyebrow">Case Study · Thoughtformer Studio · In active development</p>
-        <h1>Nocht</h1>
+        <p class="eyebrow">Case Study · Thoughtformer Studio · Windows desktop app + CLI</p>
+        <h1><img src="../assets/nocht/logo-mark.svg" alt="" width="56" height="56" style="vertical-align:-8px;margin-right:.6rem">Nocht</h1>
+        <p class="hero-copy" style="font-size:1.35rem"><strong>See what your files reveal. Strip it before you share.</strong></p>
         <p class="hero-copy">
           <strong>Nocht</strong> (Irish for “bare”) is a local-first file metadata inspector and cleaner.
           It extracts every piece of metadata, including deeply hidden data, then cleans a <em>copy</em>
@@ -54,20 +55,22 @@
           Windows desktop app and a CLI share one Go engine. Nothing ever leaves your device.
         </p>
         <div class="status-row">
-          <span class="chip ok">Inspect · shipped</span>
-          <span class="chip ok">Clean + verify · shipped</span>
-          <span class="chip ok">Recursive cleaning · shipped</span>
-          <span class="chip ok">Proof-of-clean report · shipped</span>
-          <span class="chip wip">Hidden document content · in progress</span>
+          <span class="chip ok">100% local</span>
+          <span class="chip ok">Images · PDF · Office · ZIP</span>
+          <span class="chip ok">Verified cleaning</span>
+          <span class="chip ok">Desktop + CLI</span>
+          <span class="chip wip">Final testing before release</span>
         </div>
         <div class="hero-actions">
-          <a class="button primary" href="#views">See it in action</a>
+          <a class="button primary" href="#demo">Watch the demo</a>
           <a class="button secondary" href="#roadmap">Roadmap</a>
         </div>
 
-        <figure class="case-figure">
-          <img src="../assets/nocht/inspect.png" alt="Nocht desktop app Inspect tab showing a file queue and a table of extracted metadata including GPS, device, author and trailing data">
-          <figcaption>Inspect: drop or pick several files, then see every tag grouped and filterable, with CSV and PDF export. Screens use synthetic sample data.</figcaption>
+        <figure class="case-figure" id="demo">
+          <video controls preload="metadata" playsinline poster="../assets/nocht/poster.png" style="width:100%;height:auto;display:block">
+            <source src="../assets/nocht/nocht-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>A one-minute, silent, captioned tour: inspect, read what the file reveals, pick a profile, clean, verify. Rendered from the real interface and real CLI output on synthetic sample data.</figcaption>
         </figure>
       </div>
     </section>
@@ -91,6 +94,21 @@
           </article>
         </div>
 
+        <div class="case-grid-3" style="margin-top:1.5rem;">
+          <article class="skill-group">
+            <h3>Hidden document content</h3>
+            <p>Removes hidden Excel sheets, rows and columns, hidden slides, speaker notes, hidden Word text, usernames and local paths. White or style-hidden text is reported, not removed.</p>
+          </article>
+          <article class="skill-group">
+            <h3>Plain-language findings and profiles</h3>
+            <p>“What this file reveals” ranks findings by severity, with no AI and no network. One-click profiles for journalists, legal filings and social media, or your own JSON profile.</p>
+          </article>
+          <article class="skill-group">
+            <h3>Built for automation</h3>
+            <p><code>check</code> is a pass/fail upload gate, <code>audit</code> is a read-only folder risk report, and <code>watch</code> cleans new files into a separate folder.</p>
+          </article>
+        </div>
+
         <div class="case-grid-2" style="margin-top:1.5rem;">
           <article class="skill-group" style="padding:1.5rem;">
             <h3>Every clean is verified</h3>
@@ -110,12 +128,16 @@
         <h2>One queue, a few clear choices, a visible before and after.</h2>
         <div class="case-grid-2">
           <figure class="case-figure">
-            <img src="../assets/nocht/clean-options.png" alt="Nocht Clean tab with category checkboxes and an Everything non-essential toggle">
-            <figcaption>Clean: categories start checked. Options a loaded file does not support are greyed out, computed from what is actually inside it.</figcaption>
+            <img src="../assets/nocht/inspect.png" alt="Nocht Inspect tab with the What this file reveals panel">
+            <figcaption>Inspect: what the file reveals, ranked by severity.</figcaption>
           </figure>
           <figure class="case-figure">
-            <img src="../assets/nocht/clean-result.png" alt="Nocht Clean result showing 11 entries before and 0 after, validation status, and an embedded image inside a DOCX with GPS removed">
-            <figcaption>Result: before and after counts, validation, the nested tree of embedded files, and a Save report action.</figcaption>
+            <img src="../assets/nocht/clean-options.png" alt="Nocht Clean tab with category checkboxes and an Everything non-essential toggle">
+            <figcaption>Clean: choose a profile or individual categories. Options a loaded file does not support are greyed out, computed from what is actually inside it.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="../assets/nocht/clean-result.png" alt="Nocht Clean result showing 18 privacy entries before and 0 after">
+            <figcaption>Result: before and after counts, validation, anything remaining, and a Save report action.</figcaption>
           </figure>
         </div>
 
@@ -123,7 +145,10 @@
           <div class="terminal" role="img" aria-label="Example Nocht command line usage"><span class="c"># inspect, then clean a copy and write a proof report</span>
 nocht inspect photo.jpg
 nocht inspect -f pdf -o report.pdf photo.jpg
-nocht clean -all --report photo.jpg
+nocht clean --profile journalist --report photo.jpg
+nocht check photo_cleaned.jpg
+nocht audit "C:\Shared"
+nocht watch --profile social -out "C:\Clean" "C:\Outbox"
 nocht clean -only gps,comments photo.jpg
 nocht clean -all -r "C:\Pictures"            <span class="c"># whole folder, recursive</span>
 nocht verify-report photo_cleaned.jpg.report.json</div>
@@ -180,21 +205,17 @@ nocht verify-report photo_cleaned.jpg.report.json</div>
     <section id="roadmap" class="section">
       <div class="container">
         <p class="section-kicker">Direction</p>
-        <h2>Where Nocht is going.</h2>
-        <p class="hero-copy" style="max-width:46rem;">
-          From “clean this file” toward “make leaking metadata hard to do by accident”: presets
-          for real situations, gates for automation, and plain-language explanations. No dates promised.
-        </p>
+        <h2>What is built, and what is next.</h2>
 
         <ol class="rm">
           <li class="done"><span class="tag">Shipped · S1</span><h3>Inspect, clean and verify</h3><p>JPEG, PNG, WebP, PDF and Office cleaners; deep scan; verification with remaining-entries reasons; desktop app with drag and drop and batch queue; CLI; portable Windows build with bundled tools.</p></li>
           <li class="done"><span class="tag">Shipped · S2</span><h3>Recursive and embedded cleaning</h3><p>Office embedded media, ZIP members, PDF attachments and embedded JPEGs, with safety limits and tests that plant GPS data inside nested files.</p></li>
           <li class="done"><span class="tag">Shipped · S3</span><h3>Proof-of-clean report</h3><p>Hash-based JSON report, privacy-reviewed schema, <code>verify-report</code> tamper check and a Save report action in the app.</p></li>
-          <li class="now"><span class="tag">In progress · S4</span><h3>Hidden document content</h3><p>Hidden sheets, slides, rows and columns; hidden or near-invisible text and speaker notes; recorded usernames and local paths inside Office XML, wired into Inspect, Clean and reports.</p></li>
-          <li><span class="tag">Next · S5</span><h3>Profiles and policy</h3><p>Presets such as Journalist, Legal filing, Social media and Maximum in both CLI and desktop, plus keep-lists as a documented JSON profile (“remove everything except copyright”).</p></li>
-          <li><span class="tag">Planned · S6</span><h3>Automation</h3><p><code>nocht check</code> as a pass/fail upload gate for CI, <code>nocht audit</code> for read-only folder risk summaries, then watch-folder cleaning.</p></li>
-          <li><span class="tag">Planned · S7</span><h3>“What this file reveals”</h3><p>Rule-based, offline plain-language findings with severity, for example “This file reveals where it was created”. No AI, no network, each rule tested against false positives.</p></li>
-          <li><span class="tag">Later · S8</span><h3>Wider coverage</h3><p>Audio and video (stream copy only), entropy scan for hidden payloads, an opt-in flatten-to-pixels PDF mode, signed and printable reports, macOS and Linux, and a Windows installer as the final release gate.</p></li>
+          <li class="done"><span class="tag">Built · S4</span><h3>Hidden document content</h3><p>Hidden sheets, slides, rows and columns; hidden or near-invisible text and speaker notes; recorded usernames and local paths inside Office XML, wired into Inspect, Clean and reports.</p></li>
+          <li class="done"><span class="tag">Built · S5</span><h3>Profiles and policy</h3><p>Presets such as Journalist, Legal filing, Social media and Maximum in both CLI and desktop, plus keep-lists as a documented JSON profile (“remove everything except copyright”).</p></li>
+          <li class="done"><span class="tag">Built · S6</span><h3>Automation</h3><p><code>check</code>, <code>audit</code>, <code>watch</code> and an optional Explorer right-click entry in the Windows installer.</p></li>
+          <li class="done"><span class="tag">Built · S7</span><h3>“What this file reveals”</h3><p>Rule-based, offline plain-language findings with severity, for example “This file reveals where it was created”. No AI, no network, each rule tested against false positives.</p></li>
+          <li><span class="tag">Later · S8</span><h3>Wider coverage</h3><p>Audio and video (stream copy only), entropy scan for hidden payloads, an opt-in flatten-to-pixels PDF mode, signed and printable reports, macOS and Linux.</p></li>
         </ol>
 
         <div class="skill-group" style="margin-top:1rem;padding:1.3rem 1.5rem;">
@@ -202,7 +223,7 @@ nocht verify-report photo_cleaned.jpg.report.json</div>
           <p>
             Nocht removes metadata and hidden data. It does not remove writing-style fingerprints, camera
             sensor noise or printer tracking dots, and it is not an anonymity tool. Today it is Windows only;
-            PDF recursion covers JPEG images and attachments; reports are unsigned; there is no installer yet.
+            PDF recursion covers JPEG images and attachments; reports and the installer are unsigned; there is no public download yet.
           </p>
         </div>
       </div>
