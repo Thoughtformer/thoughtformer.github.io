@@ -139,6 +139,10 @@
             <img src="../assets/nocht/clean-result.png" alt="Nocht Clean result showing 18 privacy entries before and 0 after">
             <figcaption>Result: before and after counts, validation, anything remaining, and a Save report action.</figcaption>
           </figure>
+          <figure class="case-figure">
+            <img src="../assets/nocht/cli.png" alt="Nocht command line: check, clean with a proof report, check again and verify the report">
+            <figcaption>CLI: <code>check</code> fails on a dirty file, passes on the cleaned copy, and <code>verify-report</code> confirms the hashes.</figcaption>
+          </figure>
         </div>
 
         <div style="margin-top:1.5rem;">
@@ -214,7 +218,7 @@ nocht verify-report photo_cleaned.jpg.report.json</div>
           <li class="done"><span class="tag">Built · S4</span><h3>Hidden document content</h3><p>Hidden sheets, slides, rows and columns; hidden or near-invisible text and speaker notes; recorded usernames and local paths inside Office XML, wired into Inspect, Clean and reports.</p></li>
           <li class="done"><span class="tag">Built · S5</span><h3>Profiles and policy</h3><p>Presets such as Journalist, Legal filing, Social media and Maximum in both CLI and desktop, plus keep-lists as a documented JSON profile (“remove everything except copyright”).</p></li>
           <li class="done"><span class="tag">Built · S6</span><h3>Automation</h3><p><code>check</code>, <code>audit</code>, <code>watch</code> and an optional Explorer right-click entry in the Windows installer.</p></li>
-          <li class="done"><span class="tag">Built · S7</span><h3>“What this file reveals”</h3><p>Rule-based, offline plain-language findings with severity, for example “This file reveals where it was created”. No AI, no network, each rule tested against false positives.</p></li>
+          <li class="done"><span class="tag">Built · S7</span><h3>“What this file reveals”</h3><p>Rule-based, offline plain-language findings with severity, for example “Reveals where this file was captured or created”. No AI, no network, each rule tested against false positives.</p></li>
           <li><span class="tag">Later · S8</span><h3>Wider coverage</h3><p>Audio and video (stream copy only), entropy scan for hidden payloads, an opt-in flatten-to-pixels PDF mode, signed and printable reports, macOS and Linux.</p></li>
         </ol>
 
