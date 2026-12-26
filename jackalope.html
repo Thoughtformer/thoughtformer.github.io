@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="J.A.C.K.A.L.O.P.E. case study (v0.3.2) — a local, zero-dependency Windows control room for running Claude Code, Codex and Antigravity side by side with docked web chats, roles with backups and usage-aware routing.">
+  <meta name="description" content="J.A.C.K.A.L.O.P.E. case study: a local, Windows-first meta-harness that runs, coordinates and checks AI coding agents, with vetted workflows and a skills package.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="J.A.C.K.A.L.O.P.E. | Case Study — Aaron Spoonts">
-  <meta property="og:description" content="Local Windows control room for AI coding agents: paid CLIs and docked web chats, roles with backups, usage-aware routing and a ledger of which agent did what. v0.3.2.">
+  <meta property="og:description" content="A local meta-harness for AI coding agents: orchestration, vetted workflows and a skills package around Claude Code, Codex, Antigravity and more.">
   <meta property="og:image" content="https://thoughtformer.github.io/assets/jackalope/hero-control-room.png">
   <meta property="og:url" content="https://thoughtformer.github.io/jackalope.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,8 @@
       <a class="brand" href="index.html">← Aaron Spoonts</a>
       <nav aria-label="Case study navigation">
         <a href="#what">What it is</a>
-        <a href="#changes">What changed</a>
+        <a href="#workflows">Workflows &amp; skills</a>
+        <a href="#changes">What’s new</a>
         <a href="#measured">Measured</a>
         <a href="#built">How it was built</a>
       </nav>
@@ -51,10 +52,11 @@
         <p class="eyebrow">Case Study · Thoughtformer Studio Commons</p>
         <h1>J.A.C.K.A.L.O.P.E.</h1>
         <p class="hero-copy">
-          <strong>Joint Agent Command Kit Auditing Locally Orchestrated Parallel Executions</strong> —
-          a local Windows control room for running Claude Code, Codex and Antigravity side by side.
-          Current release: <strong>v0.3.2</strong>.
+          <strong>Joint Agent Command Kit Auditing Locally Orchestrated Parallel Executions</strong>:
+          a local <strong>meta-harness</strong> for AI coding agents. Claude Code, Codex, Antigravity and others
+          are each a harness around a model. J.A.C.K.A.L.O.P.E. runs, coordinates and checks them from one window.
         </p>
+        <p class="hero-copy" style="font-size:.95rem">Download: <strong>v0.3.2</strong>. Features marked “next release” are built and tested in source, not yet in the download.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
@@ -63,13 +65,13 @@
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
         </div>
 
-        <div class="tour" aria-roledescription="carousel" aria-label="J.A.C.K.A.L.O.P.E. v0.3.2 tour">
+        <div class="tour" aria-roledescription="carousel" aria-label="J.A.C.K.A.L.O.P.E. tour">
           <div class="tour-bar">
             <button type="button" class="tour-arrow" data-dir="-1" aria-label="Previous screen">&#8592;</button>
-            <div class="tour-pills" role="tablist" aria-label="Screens"><button type="button" class="tour-pill" role="tab" aria-selected="true" aria-label="Control room" title="Control room" data-i="0"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Files, editor, diffs" title="Files, editor, diffs" data-i="1"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Themes" title="Themes" data-i="2"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Skills library" title="Skills library" data-i="3"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Safety and alerts" title="Safety and alerts" data-i="4"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Guided first run" title="Guided first run" data-i="5"></button></div>
+            <div class="tour-pills" role="tablist" aria-label="Screens"><button type="button" class="tour-pill" role="tab" aria-selected="true" aria-label="Control room" title="Control room" data-i="0"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="New project" title="New project" data-i="1"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="What to do next" title="What to do next" data-i="2"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Files, editor, diffs" title="Files, editor, diffs" data-i="3"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Themes" title="Themes" data-i="4"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="A sound for each agent" title="A sound for each agent" data-i="5"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Workflows, roles, skills" title="Workflows, roles, skills" data-i="6"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Guided first run" title="Guided first run" data-i="7"></button></div>
             <button type="button" class="tour-arrow" data-dir="1" aria-label="Next screen">&#8594;</button>
           </div>
-          <div class="tour-stage" aria-live="off"><figure class="tour-slide is-active" data-i="0"><span class="tour-title">Control room</span><img src="assets/jackalope/hero-control-room.png?v=0.3.2" alt="J.A.C.K.A.L.O.P.E. control room with three AI coding agents in terminal tabs, docked web chats, and Files, Editor, Changes and Log Editor panes" loading="eager"><figcaption><strong>Control room.</strong> Claude Code, Codex and Antigravity in terminal tabs, docked web chats, and Files, Editor, Changes and Log Editor panes. Private details are redacted.</figcaption></figure><figure class="tour-slide" data-i="1"><span class="tour-title">Files, editor, diffs</span><img src="assets/jackalope/slides/workbench.png?v=0.3.2" alt="J.A.C.K.A.L.O.P.E. workbench on a demo project showing the file tree, an open source file, a changed-files list and a diff" loading="eager"><figcaption><strong>Files, editor, diffs.</strong> A project loaded in the default flow-state layout: file tree, open editor, the Changes list and a live diff in the Log Editor.</figcaption></figure><figure class="tour-slide" data-i="2"><span class="tour-title">Themes</span><img src="assets/jackalope/slides/theme-dracula.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. workbench in the Dracula theme" loading="lazy"><figcaption><strong>Themes.</strong> Settings offers ten theme presets. The same layout in Dracula.</figcaption></figure><figure class="tour-slide" data-i="3"><span class="tour-title">Skills library</span><img src="assets/jackalope/slides/skills.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. Library showing Workflows, Roles and a filterable Skills list" loading="lazy"><figcaption><strong>Skills library.</strong> The Library holds Workflows, Roles and Skills, with search plus source and install filters. Roles are where backups are assigned.</figcaption></figure><figure class="tour-slide" data-i="4"><span class="tour-title">Safety and alerts</span><img src="assets/jackalope/slides/settings.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. Settings page with display, notification and chat options beside a keybindings table" loading="lazy"><figcaption><strong>Safety and alerts.</strong> Warn before pasting secrets, route around exhausted providers, desktop alerts, and rebindable keyboard shortcuts.</figcaption></figure><figure class="tour-slide" data-i="5"><span class="tour-title">Guided first run</span><img src="assets/jackalope/slides/welcome.png?v=0.3.2" alt="The J.A.C.K.A.L.O.P.E. Welcome dialog explaining the name and offering guided setup" loading="lazy"><figcaption><strong>Guided first run.</strong> The Welcome screen explains the backronym and offers guided setup: install helpers, pick a layout, sign in.</figcaption></figure></div>
+          <div class="tour-stage" aria-live="off"><figure class="tour-slide is-active" data-i="0"><span class="tour-title">Control room</span><img src="assets/jackalope/hero-control-room.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: Control room. Claude Code, Codex and Antigravity in terminal tabs with docked web chats, files and editor panes. Captured on v0.3.2; private details redacted." loading="eager"><figcaption>Claude Code, Codex and Antigravity in terminal tabs with docked web chats, files and editor panes. Captured on v0.3.2; private details redacted.</figcaption></figure><figure class="tour-slide" data-i="1"><span class="tour-title">New project</span><img src="assets/jackalope/slides/new-project.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: New project. Name it and pick a location. Jackalope creates the folder and starts version history. Next release." loading="lazy"><figcaption>Name it and pick a location. Jackalope creates the folder and starts version history. Next release.</figcaption></figure><figure class="tour-slide" data-i="2"><span class="tour-title">What to do next</span><img src="assets/jackalope/slides/recommendation-card.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: What to do next. After setup, Jackalope reads the project and recommends one next step. Nothing runs without you. Next release." loading="lazy"><figcaption>After setup, Jackalope reads the project and recommends one next step. Nothing runs without you. Next release.</figcaption></figure><figure class="tour-slide" data-i="3"><span class="tour-title">Files, editor, diffs</span><img src="assets/jackalope/slides/files-diffs.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: Files, editor, diffs. A demo project: file tree, open file, changed files and a live diff." loading="lazy"><figcaption>A demo project: file tree, open file, changed files and a live diff.</figcaption></figure><figure class="tour-slide" data-i="4"><span class="tour-title">Themes</span><img src="assets/jackalope/slides/theme.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: Themes. Field Notebook, one of five new themes. Next release." loading="lazy"><figcaption>Field Notebook, one of five new themes. Next release.</figcaption></figure><figure class="tour-slide" data-i="5"><span class="tour-title">A sound for each agent</span><img src="assets/jackalope/slides/agent-sounds.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: A sound for each agent. Each agent has its own needs-you sound. Next release." loading="lazy"><figcaption>Each agent has its own needs-you sound. Next release.</figcaption></figure><figure class="tour-slide" data-i="6"><span class="tour-title">Workflows, roles, skills</span><img src="assets/jackalope/slides/skills.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: Workflows, roles, skills. The Library holds workflows, role charters and skills." loading="lazy"><figcaption>The Library holds workflows, role charters and skills.</figcaption></figure><figure class="tour-slide" data-i="7"><span class="tour-title">Guided first run</span><img src="assets/jackalope/slides/welcome.png?v=meta1" alt="J.A.C.K.A.L.O.P.E. screen: Guided first run. The Welcome screen offers guided setup." loading="lazy"><figcaption>The Welcome screen offers guided setup.</figcaption></figure></div>
         </div>
       </div>
     </section>
@@ -77,32 +79,51 @@
     <section id="what" class="section">
       <div class="container split">
         <div>
-          <p class="section-kicker">Overview</p>
-          <h2>What it is.</h2>
+          <p class="section-kicker">Architecture</p>
+          <h2>A harness for harnesses.</h2>
         </div>
         <div class="body-copy">
-          <p>
-            A local Windows control room for running Claude Code, Codex and Antigravity side by side
-            with docked free web chats, roles with backups, usage-aware routing and a ledger of which
-            agent did what.
-          </p>
+          <p>A coding agent is a harness: it runs a model, executes its tools and manages its context. J.A.C.K.A.L.O.P.E. sits one level up.</p>
+          <ul>
+            <li><strong>Workbench:</strong> agent terminals and docked web chats beside files, changes and an editor.</li>
+            <li><strong>Orchestration:</strong> roles with backups, usage-aware routing, tracked runs, alerts and a record of which agent did what.</li>
+            <li><strong>Workflow and checks:</strong> a staged engineering workflow with an evidence gate.</li>
+          </ul>
+          <p>The limit: the gate is advisory and its records are local and self-reported. Each agent’s own harness still controls what it does.</p>
         </div>
       </div>
     </section>
 
-    <section id="changes" class="section section-alt">
+    <section id="workflows" class="section section-alt">
+      <div class="container split">
+        <div>
+          <p class="section-kicker">Next release</p>
+          <h2>Good workflows from the start.</h2>
+        </div>
+        <div class="body-copy">
+          <p>Setup offers a working method, so a new user does not have to assemble one:</p>
+          <ul>
+            <li><strong>The engineering loop:</strong> align, spec, tickets, build, verify, review, learn, accept.</li>
+            <li><strong><a class="text-link" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills</a></strong> (third party, MIT), chosen after checking adoption, license and hooks. That is not a security audit.</li>
+            <li><strong><a class="text-link" href="agent-skills/">Jackalope Agent Skills</a></strong>: eight of our own, for finding the next step, shaping ideas, asking the right questions, design, organizing and cleanup. Test results are published, including where no difference was measured.</li>
+          </ul>
+          <p>Each skill installs with each agent’s own installer, whether you use one agent or several.</p>
+          <video controls preload="none" poster="assets/jackalope/hero-control-room.png" style="width:100%;border:1px solid var(--line);border-radius:var(--radius)" aria-label="J.A.C.K.A.L.O.P.E. demo, 32 seconds, no sound"><source src="assets/jackalope/demo.mp4" type="video/mp4"></video>
+        </div>
+      </div>
+    </section>
+
+    <section id="changes" class="section">
       <div class="container">
         <p class="section-kicker">Progress</p>
-        <h2>What changed since v0.1.0.</h2>
+        <h2 style="text-align:left">What’s new since v0.3.2.</h2>
         <ul class="body-copy">
-          <li><strong>Guided first-run setup</strong> that installs helpers, picks a starter layout and walks through sign-in.</li>
-          <li><strong>Roles with backups.</strong></li>
-          <li><strong>Usage-aware routing</strong> that skips an agent under 5% remaining and falls to its backup.</li>
-          <li><strong>A ledger</strong> of which agent did what.</li>
-          <li><strong>Docked web chats</strong> with per-account isolated browser profiles.</li>
-          <li><strong>A default flow-state layout and a showcase mode</strong> for clean demos and screenshots.</li>
-          <li><strong>A Windows release ZIP</strong> with bundled Node.js plus a SHA-256 checksum.</li>
-          <li><strong>An agent handbook</strong> so any agent can explain Jackalope.</li>
+          <li><strong>New project button</strong> and a recommended next step for new or messy projects.</li>
+          <li><strong>Engineering loop</strong> with an evidence gate and task view.</li>
+          <li><strong>Skill packs</strong> offered at setup, and once to existing users.</li>
+          <li><strong>Safer version history</strong> that keeps common secret files out of the first commit.</li>
+          <li><strong>Grok Build and local models</strong> (Ollama, LM Studio) as agents. Not yet tested on real installs.</li>
+          <li><strong>A needs-you sound per agent</strong>, and 15 contrast-checked themes including light ones.</li>
         </ul>
       </div>
     </section>
