@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Eight open-source skills for AI coding agents: what each does, where to use it, why, and what testing has and has not shown.">
+  <meta name="description" content="Twelve open-source skills for AI coding agents: what each does, where to use it, why, and what testing has and has not shown.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jackalope Agent Skills | Aaron Spoonts">
-  <meta property="og:description" content="Eight open-source skills for AI coding agents, with honest test results.">
+  <meta property="og:description" content="Twelve open-source skills for AI coding agents, with honest test results.">
   <meta property="og:url" content="https://thoughtformer.github.io/agent-skills/">
   <title>Jackalope Agent Skills | Aaron Spoonts</title>
   <link rel="stylesheet" href="../style.css">
@@ -42,7 +42,7 @@
       <div class="container">
         <p class="eyebrow">Agent workflows · Thoughtformer Studio · MIT</p>
         <h1>Jackalope Agent Skills</h1>
-        <p class="hero-copy" style="max-width:46rem">Eight short instruction sets that make AI coding agents find their place, ask the right questions, design with intent and clean up carefully. They work in Claude Code, Codex, Antigravity and Gemini CLI.</p>
+        <p class="hero-copy" style="max-width:46rem">Twelve short instruction sets that make AI coding agents find their place, ask the right questions, plan, design with intent, check their work and clean up carefully. They work in Claude Code, Codex, Antigravity and Gemini CLI.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://github.com/Thoughtformer/jackalope-skills/archive/refs/heads/main.zip">Download ZIP</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope-skills" target="_blank" rel="noopener noreferrer">View on GitHub</a>
@@ -84,6 +84,22 @@
           <dl><dt>Does</dt><dd>Plans ordered commits for work that was never under version control, after a secrets check. No backdating or invented versions.</dd><dt>Use it</dt><dd>Before the first commit or push of existing work.</dd><dt>Why</dt><dd>One giant first commit is hard to review, and a faked timeline is a false record.</dd><dt>Tested</dt><dd>Run once on a small messy sample project. Not yet compared against no skill.</dd></dl>
         </article>
         <article class="skill-row">
+          <h3>tracker</h3>
+          <dl><dt>Does</dt><dd>Answers how code works or why it is that way, from the code and its git history, and keeps what it saw apart from what it inferred.</dd><dt>Use it</dt><dd>A fact is missing before planning or fixing.</dd><dt>Why</dt><dd>A confident guess about code reads exactly like a finding.</dd><dt>Tested</dt><dd>As accurate as the original it adapts, at about the same speed and cost.</dd></dl>
+        </article>
+        <article class="skill-row">
+          <h3>blaze</h3>
+          <dl><dt>Does</dt><dd>Writes a short spec with numbered checks, waits for approval, then splits it into small tasks with owned files.</dd><dt>Use it</dt><dd>The goal is agreed and the work needs planning.</dd><dt>Why</dt><dd>Builders do better with a clear finish line and no overlapping files.</dd><dt>Tested</dt><dd>As accurate as the original it adapts. Slightly slower and costlier, because it writes a spec and stops for approval.</dd></dl>
+        </article>
+        <article class="skill-row">
+          <h3>showdown</h3>
+          <dl><dt>Does</dt><dd>Reviews a change by running it, tries to disprove its own findings, and marks each one proven or suspected.</dd><dt>Use it</dt><dd>Work passes its own tests and needs a second look.</dd><dt>Why</dt><dd>Running something settles what more opinions cannot.</dd><dt>Tested</dt><dd>Found the same planted faults as the original it adapts, in less time and at about half the cost.</dd></dl>
+        </article>
+        <article class="skill-row">
+          <h3>campfire</h3>
+          <dl><dt>Does</dt><dd>Turns a repeated mistake into a check that fails, and offers at most three changes.</dd><dt>Use it</dt><dd>After work is accepted, or when a mistake comes back.</dd><dt>Why</dt><dd>Added written rules cost attention on every task; a check costs nothing until it fails.</dd><dt>Tested</dt><dd>As accurate as the original it adapts, slightly faster and cheaper.</dd></dl>
+        </article>
+        <article class="skill-row">
           <h3>lean-execution</h3>
           <dl><dt>Does</dt><dd>Does the task given and nothing else. Off until called.</dd><dt>Use it</dt><dd>A task that is already fully specified.</dd><dt>Why</dt><dd>Unrequested refactors, test runs and files cost time and review effort.</dd><dt>Tested</dt><dd>No measured difference in my small test yet.</dd></dl>
         </article>
@@ -95,7 +111,7 @@
         <p class="section-kicker">Do they work?</p>
         <h2>Partly shown, so far.</h2>
         <div class="body-copy">
-          <p>I ran one small task per skill in Claude Code, three times with the skill and three times without. Three skills reliably made the agent stop and involve me where it otherwise built or edited straight away. The other three showed no difference on these tasks. The two newest skills are not part of this comparison.</p>
+          <p>I ran one small task per skill in Claude Code, three times with the skill and three times without. Three skills reliably made the agent stop and involve me where it otherwise built or edited straight away. The other three showed no difference on these tasks. <code>corral</code> and <code>backtrail</code> are not part of this comparison.</p>
           <table class="results"><thead><tr><th scope="col">Check</th><th scope="col">With</th><th scope="col">Without</th></tr></thead><tbody>
             <tr><td>roundup: asks before building</td><td>3/3</td><td>0/3</td></tr>
             <tr><td>roundup: gives a recommended answer</td><td>3/3</td><td>0/3</td></tr>
@@ -106,6 +122,7 @@
             <tr><td>kindling: asks for your ideas, builds nothing</td><td>3/3</td><td>3/3</td></tr>
             <tr><td>lean-execution: makes only the change asked</td><td>3/3</td><td>3/3</td></tr>
           </tbody></table>
+          <p>The four newest skills, <code>tracker</code>, <code>blaze</code>, <code>showdown</code> and <code>campfire</code>, adapt ideas from <a class="text-link" href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills</a> and <a class="text-link" href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener noreferrer">pstack</a> (both MIT). I compared each with its original on one small project, three runs each. They were as accurate, not shown to be more accurate.</p>
           <p>This measures how the agent behaves, not whether the finished software is better. The runs are few, the tasks tiny, one model was used, and the checks were written alongside the skills. <a class="text-link" href="https://github.com/Thoughtformer/jackalope-skills/blob/main/evals/RESULTS.md" target="_blank" rel="noopener noreferrer">Full results and the script to rerun them →</a></p>
         </div>
       </div>
