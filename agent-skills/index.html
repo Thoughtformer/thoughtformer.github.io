@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fifteen open-source skills for AI coding agents: what each does, where to use it, why, and what testing has and has not shown.">
+  <meta name="description" content="Seventeen open-source skills for AI coding agents: what each does, where to use it, why, and what testing has and has not shown.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jackalope Agent Skills | Aaron Spoonts">
-  <meta property="og:description" content="Fifteen open-source skills for AI coding agents, with honest test results.">
+  <meta property="og:description" content="Seventeen open-source skills for AI coding agents, with honest test results.">
   <meta property="og:url" content="https://thoughtformer.github.io/agent-skills/">
   <title>Jackalope Agent Skills | Aaron Spoonts</title>
   <link rel="stylesheet" href="../style.css">
@@ -42,7 +42,7 @@
       <div class="container">
         <p class="eyebrow">Agent workflows · Thoughtformer Studio · MIT</p>
         <h1>Jackalope Agent Skills</h1>
-        <p class="hero-copy" style="max-width:46rem">Fifteen short instruction sets that make AI coding agents find their place, ask the right questions, plan, design with intent, check their work and clean up carefully. They work in Claude Code, Codex, Antigravity and Gemini CLI.</p>
+        <p class="hero-copy" style="max-width:46rem">Seventeen short instruction sets that make AI coding agents find their place, ask the right questions, plan, design with intent, check their work and clean up carefully. They work in Claude Code, Codex, Antigravity and Gemini CLI.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://github.com/Thoughtformer/jackalope-skills/archive/refs/heads/main.zip">Download ZIP</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope-skills" target="_blank" rel="noopener noreferrer">View on GitHub</a>
@@ -115,6 +115,14 @@
           <h3>almanac</h3>
           <dl><dt>Does</dt><dd>The orchestrating agent records what made teamwork better or worse, with evidence, across projects. A lesson becomes a rule only with enough evidence and your approval.</dd><dt>Use it</dt><dd>At the start of work, and after a task or session.</dd><dt>Why</dt><dd>Without it, every project relearns the same lessons.</dd><dt>Tested</dt><dd>Its rules have automated tests. Whether it improves results is not yet measured.</dd></dl>
         </article>
+        <article class="skill-row">
+          <h3>uiux-recall</h3>
+          <dl><dt>Does</dt><dd>Before design work, reads what made earlier projects better: type, color, themes, layout, alignment, components, interaction and wording.</dd><dt>Use it</dt><dd>Before designing or restyling anything.</dd><dt>Why</dt><dd>Design lessons are usually relearned on every project.</dd><dt>Tested</dt><dd>Its library has automated tests. Whether designs improve is not yet measured.</dd></dl>
+        </article>
+        <article class="skill-row">
+          <h3>uiux-improve</h3>
+          <dl><dt>Does</dt><dd>Mines a project’s design notes and history and keeps the decisions that survived and made it better, with the reason and evidence, in your own private library.</dd><dt>Use it</dt><dd>After an accepted design change, or when a project is connected or finished.</dd><dt>Why</dt><dd>The record builds up across projects, so taste and hard-won fixes carry over.</dd><dt>Tested</dt><dd>First run recorded 60 decisions from my own projects; each cited commit was checked to exist.</dd></dl>
+        </article>
       </div>
     </section>
 
@@ -123,7 +131,7 @@
         <p class="section-kicker">Do they work?</p>
         <h2>Partly shown, so far.</h2>
         <div class="body-copy">
-          <p>I ran one small task per skill in Claude Code, three times with the skill and three times without. Three skills reliably made the agent stop and involve me where it otherwise built or edited straight away. The other three showed no difference on these tasks. <code>corral</code>, <code>backtrail</code>, <code>scout</code>, <code>t3l</code> and <code>almanac</code> are not part of this comparison.</p>
+          <p>I ran one small task per skill in Claude Code, three times with the skill and three times without. Three skills reliably made the agent stop and involve me where it otherwise built or edited straight away. The other three showed no difference on these tasks. <code>corral</code>, <code>backtrail</code>, <code>scout</code>, <code>t3l</code>, <code>almanac</code>, <code>uiux-recall</code> and <code>uiux-improve</code> are not part of this comparison.</p>
           <table class="results"><thead><tr><th scope="col">Check</th><th scope="col">With</th><th scope="col">Without</th></tr></thead><tbody>
             <tr><td>roundup: asks before building</td><td>3/3</td><td>0/3</td></tr>
             <tr><td>roundup: gives a recommended answer</td><td>3/3</td><td>0/3</td></tr>
