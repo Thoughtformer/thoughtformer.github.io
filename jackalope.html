@@ -24,12 +24,20 @@
     .tour-stage{position:relative}
     .tour-slide{display:none;margin:0;position:relative}
     .tour-title{display:block;text-align:center;margin:0 0 1.1rem;color:var(--text);font-size:1.8rem;font-weight:600;letter-spacing:.01em;animation:tourfade .6s ease}
-    .tour-slide.is-active{display:block;animation:tourfade .6s ease}
-    .tour-slide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius)}
+    .tour-slide.is-active{display:block}
+    .tour-slide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);animation:tourfade .35s ease}
     .tour-slide figcaption{margin-top:.75rem;color:var(--muted);font-size:.95rem}
     .tour-slide figcaption strong{display:none}
-    @keyframes tourfade{from{opacity:0}to{opacity:1}}
-    @media (prefers-reduced-motion:reduce){.tour-slide.is-active{animation:none}}
+    .tour-pause{flex:none;min-width:4.4rem;height:2.4rem;padding:0 .7rem;font:inherit;font-size:.8rem;letter-spacing:.04em;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+    .tour-pause:hover{color:var(--accent);border-color:var(--accent)}
+    .tour-pause:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
+    .tour-note{margin:.35rem 0 0;color:var(--muted);font-size:.9rem;text-align:center}
+    .install-steps{max-width:42rem;margin:0;padding-left:1.2rem;color:var(--muted)}
+    .install-steps li{margin:.45rem 0}
+    .install-steps code{font-size:.9em}
+    @keyframes tourfade{from{opacity:.35}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.tour-slide img{animation:none}}
+    @media (max-width:600px){.tour-bar{flex-wrap:wrap;gap:.4rem}.tour-pills{gap:.4rem}.tour-pill{width:.6rem;height:.6rem}.tour-pill[aria-selected=true]{width:1.4rem}.tour-arrow{width:2rem}}
   </style>
 </head>
 <body class="case-page">
@@ -38,6 +46,7 @@
       <a class="brand" href="index.html">← Aaron Spoonts</a>
       <nav aria-label="Case study navigation">
         <a href="#what">What it is</a>
+        <a href="#install">Install</a>
         <a href="#workflows">Workflows &amp; skills</a>
         <a href="#changes">What’s new</a>
         <a href="#measured">Measured</a>
@@ -56,10 +65,10 @@
           a local <strong>meta-harness</strong> for AI coding agents. Claude Code, Codex, Antigravity and others
           are each a harness around a model. J.A.C.K.A.L.O.P.E. runs, coordinates and checks them from one window.
         </p>
-        <p class="hero-copy" style="font-size:.95rem">Current release: <strong>v0.5.1</strong>.</p>
+        <p class="hero-copy" style="font-size:.95rem">Current release: <strong>v0.6.0</strong>.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+          <a class="button secondary" href="#install">Download</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">User guide</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/blob/main/docs/AGENT-HANDBOOK.md" target="_blank" rel="noopener noreferrer">Agent handbook</a>
           <a class="button secondary" href="https://github.com/Thoughtformer/jackalope/discussions" target="_blank" rel="noopener noreferrer">Discussions</a>
@@ -70,8 +79,32 @@
             <button type="button" class="tour-arrow" data-dir="-1" aria-label="Previous screen">&#8592;</button>
             <div class="tour-pills" role="tablist" aria-label="Screens"><button type="button" class="tour-pill" role="tab" aria-selected="true" aria-label="Control room" title="Control room" data-i="0"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Live or Summary" title="Live or Summary" data-i="1"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="New project" title="New project" data-i="2"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="What to do next" title="What to do next" data-i="3"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Files, editor, diffs" title="Files, editor, diffs" data-i="4"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Themes" title="Themes" data-i="5"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="A sound for each agent" title="A sound for each agent" data-i="6"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Workflows, roles, skills" title="Workflows, roles, skills" data-i="7"></button><button type="button" class="tour-pill" role="tab" aria-selected="false" aria-label="Guided first run" title="Guided first run" data-i="8"></button></div>
             <button type="button" class="tour-arrow" data-dir="1" aria-label="Next screen">&#8594;</button>
+            <button type="button" class="tour-pause" aria-pressed="false">Pause</button>
           </div>
-          <div class="tour-stage" aria-live="off"><figure class="tour-slide is-active" data-i="0"><span class="tour-title">Control room</span><img src="assets/jackalope/hero-control-room.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: Control room. Four agents side by side in one project, with usage for each. Invented demo content." loading="eager"><figcaption>Four agents side by side in one project, with usage for each. Invented demo content.</figcaption></figure><figure class="tour-slide" data-i="1"><span class="tour-title">Live or Summary</span><img src="assets/jackalope/slides/summary-view.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: Live or Summary. Summary lists what each agent finished and what it is doing now, while you keep typing below. On the main branch, coming in the next release. Invented demo content." loading="lazy"><figcaption>Summary lists what each agent finished and what it is doing now, while you keep typing below. On the main branch, coming in the next release. Invented demo content.</figcaption></figure><figure class="tour-slide" data-i="2"><span class="tour-title">New project</span><img src="assets/jackalope/slides/new-project.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: New project. Name it and pick a location. Jackalope creates the folder and starts version history." loading="lazy"><figcaption>Name it and pick a location. Jackalope creates the folder and starts version history.</figcaption></figure><figure class="tour-slide" data-i="3"><span class="tour-title">What to do next</span><img src="assets/jackalope/slides/recommendation-card.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: What to do next. After setup, Jackalope reads the project and recommends one next step. Nothing runs without you." loading="lazy"><figcaption>After setup, Jackalope reads the project and recommends one next step. Nothing runs without you.</figcaption></figure><figure class="tour-slide" data-i="4"><span class="tour-title">Files, editor, diffs</span><img src="assets/jackalope/slides/files-diffs.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: Files, editor, diffs. A demo project: file tree, open file, changed files and a live diff." loading="lazy"><figcaption>A demo project: file tree, open file, changed files and a live diff.</figcaption></figure><figure class="tour-slide" data-i="5"><span class="tour-title">Themes</span><img src="assets/jackalope/slides/theme.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: Themes. Field Notebook, one of five new themes." loading="lazy"><figcaption>Field Notebook, one of five new themes.</figcaption></figure><figure class="tour-slide" data-i="6"><span class="tour-title">A sound for each agent</span><img src="assets/jackalope/slides/agent-sounds.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: A sound for each agent. Each agent has its own needs-you sound." loading="lazy"><figcaption>Each agent has its own needs-you sound.</figcaption></figure><figure class="tour-slide" data-i="7"><span class="tour-title">Workflows, roles, skills</span><img src="assets/jackalope/slides/skills.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: Workflows, roles, skills. The Library holds workflows, role charters and skills." loading="lazy"><figcaption>The Library holds workflows, role charters and skills.</figcaption></figure><figure class="tour-slide" data-i="8"><span class="tour-title">Guided first run</span><img src="assets/jackalope/slides/welcome.png?v=summary1" alt="J.A.C.K.A.L.O.P.E. screen: Guided first run. First run asks four questions, then the workbench is ready." loading="lazy"><figcaption>First run asks four questions, then the workbench is ready.</figcaption></figure></div>
+          <div class="tour-stage" aria-live="off"><figure class="tour-slide is-active" data-i="0"><span class="tour-title">Control room</span><img src="assets/jackalope/hero-control-room.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: Control room. Four agents side by side in one project, with usage for each. Invented demo content." loading="eager"><figcaption>Four agents side by side in one project, with usage for each. Invented demo content.</figcaption></figure><figure class="tour-slide" data-i="1"><span class="tour-title">Live or Summary</span><img src="assets/jackalope/slides/summary-view.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: Live or Summary. Summary lists what each agent finished and what it is doing now, while you keep typing below. Invented demo content." loading="lazy"><figcaption>Summary lists what each agent finished and what it is doing now, while you keep typing below. Invented demo content.</figcaption></figure><figure class="tour-slide" data-i="2"><span class="tour-title">New project</span><img src="assets/jackalope/slides/new-project.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: New project. Name it and pick a location. Jackalope creates the folder and starts version history." loading="lazy"><figcaption>Name it and pick a location. Jackalope creates the folder and starts version history.</figcaption></figure><figure class="tour-slide" data-i="3"><span class="tour-title">What to do next</span><img src="assets/jackalope/slides/recommendation-card.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: What to do next. After setup, Jackalope reads the project and recommends one next step. Nothing runs without you." loading="lazy"><figcaption>After setup, Jackalope reads the project and recommends one next step. Nothing runs without you.</figcaption></figure><figure class="tour-slide" data-i="4"><span class="tour-title">Files, editor, diffs</span><img src="assets/jackalope/slides/files-diffs.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: Files, editor, diffs. A demo project: file tree, open file, changed files and a live diff." loading="lazy"><figcaption>A demo project: file tree, open file, changed files and a live diff.</figcaption></figure><figure class="tour-slide" data-i="5"><span class="tour-title">Themes</span><img src="assets/jackalope/slides/theme.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: Themes. Field Notebook, one of 15 themes." loading="lazy"><figcaption>Field Notebook, one of 15 themes.</figcaption></figure><figure class="tour-slide" data-i="6"><span class="tour-title">A sound for each agent</span><img src="assets/jackalope/slides/agent-sounds.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: A sound for each agent. Each agent has its own needs-you sound." loading="lazy"><figcaption>Each agent has its own needs-you sound.</figcaption></figure><figure class="tour-slide" data-i="7"><span class="tour-title">Workflows, roles, skills</span><img src="assets/jackalope/slides/skills.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: Workflows, roles, skills. The Library holds workflows, role charters and skills." loading="lazy"><figcaption>The Library holds workflows, role charters and skills.</figcaption></figure><figure class="tour-slide" data-i="8"><span class="tour-title">Guided first run</span><img src="assets/jackalope/slides/welcome.png?v=060" alt="J.A.C.K.A.L.O.P.E. screen: Guided first run. First run asks four questions, then the workbench is ready." loading="lazy"><figcaption>First run asks four questions, then the workbench is ready.</figcaption></figure>          </div>
+          <p class="tour-note">Screenshots show layout. UI text is not meant to be read at this size.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-alt">
+      <div class="container split">
+        <div>
+          <p class="section-kicker">Windows ZIP</p>
+          <h2>Install v0.6.0.</h2>
+        </div>
+        <div class="body-copy">
+          <p><strong>First time:</strong></p>
+          <ol class="install-steps">
+            <li>Download <code>jackalope-v0.6.0-win-x64.zip</code> from <a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Thoughtformer/jackalope/releases/latest">GitHub Releases</a>.</li>
+            <li>Extract it to a folder you will keep.</li>
+            <li>Double-click <code>Jackalope.Desktop.exe</code>. Node.js is inside the ZIP.</li>
+            <li>The build is unsigned. If SmartScreen appears, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+            <li>Answer four questions: project, agents, web chats and layout.</li>
+          </ol>
+          <p><strong>Already have it:</strong> open Settings → About &amp; Updates → <strong>Check now</strong>, then <strong>Update now</strong> (ZIP installs from v0.5.1).</p>
+          <p><strong>Reinstalling:</strong> keep the <code>.jackalope</code> folder inside your Jackalope folder. It holds your projects, layouts and chat sign-ins.</p>
+          <p><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Thoughtformer/jackalope/blob/main/docs/INSTALL.md">Step-by-step guide for first install, update, reinstall and starting over →</a></p>
         </div>
       </div>
     </section>
@@ -110,7 +143,8 @@
           </ul>
           <p>Every agent on a project team is told from its first message which skill fits which step, and which ones only you can start. Turn orchestration off to use any pack as its authors wrote it.</p>
           <p>Each skill installs with each agent’s own installer, whether you use one agent or several.</p>
-          <video controls preload="none" poster="assets/jackalope/hero-control-room.png" style="width:100%;border:1px solid var(--line);border-radius:var(--radius)" aria-label="J.A.C.K.A.L.O.P.E. demo, 36 seconds, no sound"><source src="assets/jackalope/demo.mp4" type="video/mp4"></video>
+          <video controls preload="none" poster="assets/jackalope/hero-control-room.png" style="width:100%;border:1px solid var(--line);border-radius:var(--radius)" aria-label="J.A.C.K.A.L.O.P.E. demo, 46 seconds, no sound"><source src="assets/jackalope/demo.mp4?v=060" type="video/mp4"></video>
+          <p>A 46-second tour of v0.6.0, with no sound.</p>
         </div>
       </div>
     </section>
@@ -118,20 +152,46 @@
     <section id="changes" class="section">
       <div class="container">
         <p class="section-kicker">Progress</p>
-        <h2 style="text-align:left">Coming in the next release.</h2>
+        <h2 style="text-align:left">Released in v0.6.0. <span style="font-size:.6em;color:var(--muted)">December 30, 2026</span></h2>
         <ul class="body-copy">
-          <li><strong>Live or Summary</strong> on every agent terminal: one short line per action, finished and running.</li>
+          <li><strong>Live or Summary</strong> on every agent terminal: what was asked, what changed, how the tests went and what came of it.</li>
           <li><strong>Four-question first run</strong> and a four-pane Quad layout.</li>
-          <li><strong>Muse Code and muse.ai</strong> agents (muse.ai support is unofficial).</li>
+          <li><strong>Muse and Dots:</strong> Muse Code and muse.ai agents (muse.ai support is unofficial), with Meta Muse and OpenAI Dot web chats.</li>
           <li><strong>Context meter</strong> for each agent, with Compact and New session.</li>
+          <li><strong>Better terminals:</strong> full color, mouse selection, Ctrl+A, attachments and pictures.</li>
+          <li><strong>Steadier window:</strong> docked chats no longer flash while you resize, and can be tabbed.</li>
         </ul>
-        <h2 style="text-align:left">Released in v0.5.1.</h2>
+        <h3 style="text-align:left">v0.5.1 <span style="font-size:.6em;color:var(--muted)">December 26, 2026</span></h3>
         <ul class="body-copy">
           <li><strong>Four new skills</strong> for investigating, planning, reviewing and learning from mistakes.</li>
-          <li><strong>A skill guide every agent reads</strong>, so the right skill is used at the right step.</li>
+          <li><strong>A skill guide every agent reads,</strong> so the right skill is used at the right step.</li>
           <li><strong>pstack</strong> as a third optional pack, with tick boxes for what to install.</li>
-          <li><strong>One-click update</strong> for Windows ZIP installs, from v0.5.0 onward. Signed, checked, and it restores the old version if the new one does not start.</li>
         </ul>
+        <h3 style="text-align:left">v0.5.0 <span style="font-size:.6em;color:var(--muted)">December 26, 2026</span></h3>
+        <ul class="body-copy">
+          <li><strong>One-click update</strong> for Windows ZIP installs: signed, checked, and it restores the old version if the new one does not start.</li>
+        </ul>
+        <h3 style="text-align:left">v0.4.0 <span style="font-size:.6em;color:var(--muted)">December 26, 2026</span></h3>
+        <ul class="body-copy">
+          <li><strong>Engineering loop</strong> workflow with an evidence check before work is accepted.</li>
+          <li><strong>Agent teams:</strong> roles with backups, an Orchestrator, and one click to brief every open agent.</li>
+          <li><strong>New project</strong> setup with a suggested next step, 15 themes and a sound for each agent.</li>
+          <li><strong>Ollama and LM Studio</strong> local models.</li>
+        </ul>
+        <h3 style="text-align:left">v0.3 <span style="font-size:.6em;color:var(--muted)">December 15, 2026</span></h3>
+        <ul class="body-copy">
+          <li><strong>Guided first-run setup</strong> and a Windows ZIP that includes Node.js.</li>
+          <li><strong>Real agent status,</strong> routing that explains its choices, and a repeatable benchmark.</li>
+        </ul>
+        <h3 style="text-align:left">v0.2.0 <span style="font-size:.6em;color:var(--muted)">December 12, 2026</span></h3>
+        <ul class="body-copy">
+          <li><strong>Add your own agents,</strong> custom task types and workflows that depend on each other.</li>
+        </ul>
+        <h3 style="text-align:left">v0.1.0 <span style="font-size:.6em;color:var(--muted)">December 6, 2026</span></h3>
+        <ul class="body-copy">
+          <li><strong>First version:</strong> tiling workbench, Windows desktop app, and parallel compare of agents in isolated copies.</li>
+        </ul>
+        <p><a class="text-link" target="_blank" rel="noopener noreferrer" href="https://github.com/Thoughtformer/jackalope/blob/main/CHANGELOG.md">Full changelog →</a></p>
       </div>
     </section>
 
@@ -191,7 +251,8 @@
         </div>
         <div class="contact-links">
           <a href="https://github.com/Thoughtformer/jackalope" target="_blank" rel="noopener noreferrer">GitHub repository <span>↗</span></a>
-          <a href="https://github.com/Thoughtformer/jackalope/releases/latest" target="_blank" rel="noopener noreferrer">Windows desktop release <span>↗</span></a>
+          <a href="#install">Windows ZIP install steps <span>↓</span></a>
+          <a href="https://github.com/Thoughtformer/jackalope/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases (ZIP) <span>↗</span></a>
           <a href="https://github.com/Thoughtformer/jackalope/blob/main/docs/GUIDE.md" target="_blank" rel="noopener noreferrer">User guide <span>↗</span></a>
           <a href="https://github.com/Thoughtformer/jackalope/blob/main/docs/AGENT-HANDBOOK.md" target="_blank" rel="noopener noreferrer">Agent handbook <span>↗</span></a>
           <a href="https://github.com/Thoughtformer/jackalope/discussions" target="_blank" rel="noopener noreferrer">Discussions <span>↗</span></a>
@@ -211,15 +272,18 @@
     (function(){
       var tour=document.querySelector('.tour');if(!tour)return;
       var slides=[].slice.call(tour.querySelectorAll('.tour-slide')),pills=[].slice.call(tour.querySelectorAll('.tour-pill')),cur=0,timer=null,stopped=false;
+      var pauseBtn=tour.querySelector('.tour-pause');
       var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
       function show(i){cur=(i+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('is-active',k===cur)});
         pills.forEach(function(p,k){p.setAttribute('aria-selected',k===cur?'true':'false')});
 }
-      function start(){if(reduce||stopped)return;clearInterval(timer);timer=setInterval(function(){show(cur+1)},8000)}
-      function stop(){stopped=true;clearInterval(timer)}
-      pills.forEach(function(p,k){p.addEventListener('click',function(){stop();show(k)})});
-      [].forEach.call(tour.querySelectorAll('.tour-arrow'),function(a){a.addEventListener('click',function(){stop();show(cur+(+a.dataset.dir))})});
-      tour.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){stop();show(cur-1)}else if(e.key==='ArrowRight'){stop();show(cur+1)}});
+      function syncPause(){if(!pauseBtn)return;pauseBtn.textContent=stopped?'Play':'Pause';pauseBtn.setAttribute('aria-pressed',stopped?'true':'false');pauseBtn.setAttribute('aria-label',stopped?'Play tour':'Pause tour')}
+      function start(){if(reduce||stopped)return;clearInterval(timer);timer=setInterval(function(){show(cur+1)},8000);syncPause()}
+      function stop(){stopped=true;clearInterval(timer);syncPause()}
+      if(pauseBtn)pauseBtn.addEventListener('click',function(){if(stopped){stopped=false;start()}else stop()});
+      pills.forEach(function(p,k){p.addEventListener('click',function(){show(k)})});
+      [].forEach.call(tour.querySelectorAll('.tour-arrow'),function(a){a.addEventListener('click',function(){show(cur+(+a.dataset.dir))})});
+      tour.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){show(cur-1)}else if(e.key==='ArrowRight'){show(cur+1)}});
       tour.addEventListener('mouseenter',function(){clearInterval(timer)});tour.addEventListener('mouseleave',start);
       start();
     })();
