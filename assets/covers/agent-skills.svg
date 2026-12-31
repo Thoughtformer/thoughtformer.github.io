@@ -1,1 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><rect width="800" height="450" fill="#111821"/><g fill="none" stroke="#26313d" stroke-width="2"><path d="M-20 60C140 10 250 150 430 80S690 20 820 90"/><path d="M-20 112C140 60 250 190 430 128S690 76 820 136"/><path d="M-20 164C140 110 250 230 430 176S690 132 820 182"/><path d="M-20 216C140 160 250 270 430 224S690 188 820 228"/><path d="M-20 268C140 210 250 310 430 272S690 244 820 274"/><path d="M-20 320C140 260 250 350 430 320S690 300 820 320"/><path d="M-20 372C140 310 250 390 430 368S690 356 820 366"/><path d="M-20 424C140 360 250 430 430 416S690 412 820 412"/><path d="M-20 476C140 410 250 470 430 464S690 468 820 458"/></g><path d="M80 350C130 340 150 270 200 270S280 330 320 318 390 190 440 195 530 250 580 235 650 100 700 100" fill="none" stroke="#72e0c2" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/><circle cx="80" cy="350" r="12" fill="#0b0f14" stroke="#72e0c2" stroke-width="4"/><circle cx="200" cy="270" r="12" fill="#0b0f14" stroke="#72e0c2" stroke-width="4"/><circle cx="320" cy="318" r="12" fill="#0b0f14" stroke="#72e0c2" stroke-width="4"/><circle cx="440" cy="195" r="12" fill="#0b0f14" stroke="#72e0c2" stroke-width="4"/><circle cx="580" cy="235" r="12" fill="#0b0f14" stroke="#72e0c2" stroke-width="4"/><circle cx="700" cy="100" r="17" fill="#72e0c2" stroke="#72e0c2" stroke-width="4"/><g fill="none" stroke="#edf2f7" stroke-width="5" stroke-linecap="round"><path d="M700 78C690 60 668 55 662 30M682 57l-24 4M700 78c10-18 32-23 38-48M718 57l24 4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title description">
+  <title id="title">Jackalope Agent Skills</title>
+  <desc id="description">Seventeen skills arranged across six stages of AI coding work, from orientation and defining the goal through planning, building, review and learning.</desc>
+  <rect width="800" height="450" fill="#111821"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="40" y="49" fill="#72e0c2" font-size="16" font-weight="650" letter-spacing="1.4">JACKALOPE  /  AGENT SKILLS</text>
+    <text x="40" y="98" fill="#edf2f7" font-size="34" font-weight="700" letter-spacing="-0.7">17 skills for AI coding work</text>
+    <text x="40" y="126" fill="#a8b3c2" font-size="17">A clear sequence, from the first question to what comes next.</text>
+
+    <g fill="#151e28" stroke="#26313d">
+      <rect x="40" y="153" width="228" height="122" rx="4"/>
+      <rect x="286" y="153" width="228" height="122" rx="4"/>
+      <rect x="532" y="153" width="228" height="122" rx="4"/>
+      <rect x="40" y="291" width="228" height="122" rx="4"/>
+      <rect x="286" y="291" width="228" height="122" rx="4"/>
+      <rect x="532" y="291" width="228" height="122" rx="4"/>
+    </g>
+
+    <g fill="#72e0c2" font-size="15" font-weight="700" letter-spacing="0.7">
+      <text x="56" y="180">01</text><text x="302" y="180">02</text><text x="548" y="180">03</text>
+      <text x="56" y="318">04</text><text x="302" y="318">05</text><text x="548" y="318">06</text>
+    </g>
+    <g fill="#edf2f7" font-size="27" font-weight="650" letter-spacing="-0.4">
+      <text x="56" y="212">Orient</text>
+      <text x="302" y="212">Shape</text>
+      <text x="548" y="212">Plan</text>
+      <text x="56" y="350">Build / repair</text>
+      <text x="302" y="350">Review</text>
+      <text x="548" y="350">Learn</text>
+    </g>
+    <g fill="#a8b3c2" font-size="14">
+      <text x="56" y="238">trailhead · tracker</text><text x="56" y="257">scout · t3l</text>
+      <text x="302" y="238">kindling · roundup</text>
+      <text x="548" y="238">blaze</text>
+      <text x="56" y="373">uiux-recall · antlers</text><text x="56" y="390">tuneup · corral · backtrail</text>
+      <text x="302" y="373">showdown</text>
+      <text x="548" y="373">almanac · campfire</text><text x="548" y="390">uiux-improve</text>
+    </g>
+    <text x="40" y="437" fill="#a8b3c2" font-size="14">Across stages: lean-execution</text>
+  </g>
+</svg>
